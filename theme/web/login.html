@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
     <head>
         <meta charset="utf-8" />
-        <title>Login</title>
+        <title>Masuk - Urban Report</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
 
@@ -11,23 +11,32 @@
 
     <body>
         <div class="loginpage">
-            <div class="loginpage-left">
-                <div class="loginpage-image"></div>
-            </div>
             <div class="loginpage-right">
                 <div class="loginpage-formwrapper">
-                    <h2 id="loginHeader">Sign in</h2>
+                    <div class="login-brand">
+                        <span class="login-brand-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="9" width="6" height="11" rx="1.5" />
+                                <rect x="9" y="6" width="6" height="14" rx="1.5" />
+                                <circle cx="17.5" cy="6.5" r="2.5" />
+                            </svg>
+                        </span>
+                        <h2 id="loginHeader">Urban Report</h2>
+                        <p class="login-tagline">Laporkan Masalah Kotamu</p>
+                        <p class="login-sub">Bantu wujudkan kota yang lebih baik</p>
+                    </div>
+
                     <form id="loginForm" class="loginpage-form" autocomplete="off">
                         <div>
                             <div id="loginMessage" class="alert alert-danger"></div>
                             <div class="form-group">
-                                <label class="control-label" id="usernameLabel" for="usernameInput">User name</label>
+                                <label class="control-label" id="usernameLabel" for="usernameInput">Email</label>
                                 <div class="inputwrapper">
                                     <input
                                         id="usernameInput"
                                         class="form-control"
                                         type="text"
-                                        placeholder="User name"
+                                        placeholder="nama@email.com"
                                         autocorrect="off"
                                         autocapitalize="none"
                                         autocomplete="off"
@@ -42,7 +51,7 @@
                                         id="passwordInput"
                                         class="form-control"
                                         type="password"
-                                        placeholder="Password"
+                                        placeholder="••••••••"
                                         autocorrect="off"
                                         autocapitalize="none"
                                         autocomplete="off"
@@ -50,13 +59,14 @@
                                     <span class="glyphicon glyphicon-eye-close" id="passwordToggle"></span>
                                 </div>
                             </div>
-                            <button id="loginButton" type="submit" class="btn btn-success btn-lg">Sign in</button>
+                            <div class="login-forgot"><a href="/p/lupa-password">Lupa password?</a></div>
+                            <button id="loginButton" type="submit" class="btn btn-primary btn-lg">Masuk</button>
                         </div>
                     </form>
+
+                    <a class="login-secondary" href="/p/daftar">Buat Akun Baru</a>
+                    <a class="login-admin" href="/p/login-petugas">Masuk sebagai Petugas / Admin</a>
                 </div>
-            </div>
-            <div class="loginpage-logo">
-                <img src="logo.svg" role="presentation" height="45" alt="" />
             </div>
         </div>
 

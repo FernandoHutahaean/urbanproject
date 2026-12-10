@@ -1,0 +1,3042 @@
+// =============================================================================
+// Urban Report - themesource/urbanreport/web/main.scss
+// Penyelarasan 100% desain visual, proporsi grid, komponen UI, stepper 4 tahap,
+// dan grafik untuk seluruh 18 halaman pada Untitled.pdf & gambar PNG referensi.
+//
+// Struktur:
+//   1. Komponen Visual Bersama (Kartu, KPI, Badge, List, Notifikasi, Chip,
+//      Foto, Dropzone, Banner, Bintang, Stepper 4-Tahap & Timeline, Peta)
+//   2. Halaman Autentikasi (Login, Daftar, LupaPassword — PDF Hal. 1–3)
+//   3. Portal Warga & Publik (Peta, BuatLaporan, Transparansi, Notifikasi,
+//      Profil — PDF Hal. 4–8)
+//   4. Detail Pengaduan Warga (LaporanSaya, EditLaporan, BeriPenilaian —
+//      PDF Hal. 9–12)
+//   5. Portal Admin (Dashboard, DetailLaporan, Statistik, EksporData,
+//      Notifikasi Admin — PDF Hal. 13–18)
+// =============================================================================
+@import "../../../theme/web/custom-variables";
+
+// =============================================================================
+// 1. KOMPONEN VISUAL BERSAMA
+// =============================================================================
+
+.page-title-urban {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: $ur-text-primary;
+    margin: 0 0 18px;
+}
+
+.text-sub-urban {
+    font-size: 13px;
+    line-height: 1.5;
+    color: $ur-text-muted;
+}
+
+.card-urban {
+    background-color: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    box-shadow: $ur-shadow-card;
+    padding: $ur-card-pad;
+    margin-bottom: 20px;
+
+    &.card-urban-compact { padding: 16px 18px; }
+    &.card-urban-flush   { padding: 0; overflow: hidden; }
+}
+
+// Kartu Statistik KPI (PDF Hal. 6 & Hal. 16)
+.card-kpi {
+    background-color: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    box-shadow: $ur-shadow-card;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 108px;
+    transition: border-color 0.15s ease;
+
+    &:hover { border-color: $ur-blue-border; }
+
+    > .mx-text:first-child,
+    .kpi-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: $ur-text-muted;
+        line-height: 1.35;
+        margin: 0;
+    }
+
+    .kpi-value,
+    > .mx-text:nth-child(2) {
+        display: block;
+        margin-top: 8px;
+        font-size: 34px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        color: $ur-kpi-blue;
+    }
+
+    &.kpi-success .kpi-value,
+    &.kpi-success > .mx-text:nth-child(2) { color: $ur-kpi-green; }
+
+    &.kpi-warning .kpi-value,
+    &.kpi-warning > .mx-text:nth-child(2) { color: $ur-kpi-orange; }
+
+    &.kpi-danger .kpi-value,
+    &.kpi-danger > .mx-text:nth-child(2)  { color: $ur-kpi-red; }
+}
+
+// Hero banner
+.hero-urban {
+    background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+    border-radius: $ur-radius-card;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    color: #FFFFFF;
+    box-shadow: $ur-shadow-card;
+
+    h1, h2, h3, h4, .mx-text.hero-title {
+        color: #FFFFFF;
+        font-size: 26px;
+        font-weight: 700;
+        margin: 0 0 6px;
+    }
+
+    p, .hero-sub {
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .btn-default {
+        background: #FFFFFF;
+        border-color: #FFFFFF;
+        color: $ur-primary;
+        &:hover { background: $ur-blue-50; }
+    }
+}
+
+// Badge status solid pill (Diajukan, Diverifikasi, Diproses, Selesai, Ditolak)
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 14px;
+    min-width: 78px;
+    border-radius: $ur-radius-pill;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.badge-diajukan     { background-color: $ur-status-diajukan; }
+.badge-diverifikasi { background-color: $ur-status-diverifikasi; }
+.badge-diproses     { background-color: $ur-status-diproses; }
+.badge-selesai      { background-color: $ur-status-selesai; }
+.badge-ditolak      { background-color: $ur-status-ditolak; }
+
+// Badge prioritas
+.badge-prioritas,
+.badge-prioritas-rendah,
+.badge-prioritas-sedang,
+.badge-prioritas-tinggi,
+.badge-prioritas-darurat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 12px;
+    border-radius: $ur-radius-pill;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.badge-prioritas-rendah  { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+.badge-prioritas-sedang  { background: #FEF9C3; color: #854D0E; border-color: #FDE047; }
+.badge-prioritas-tinggi  { background: #FFEDD5; color: #C2410C; border-color: #FDBA74; }
+.badge-prioritas-darurat { background: $ur-status-ditolak; color: #FFFFFF; border-color: $ur-status-ditolak; }
+
+// Item daftar laporan (.list-item-urban)
+.list-item-urban {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    background: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    box-shadow: $ur-shadow-card;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+        background: $ur-surface-soft;
+        border-color: #CBD5E1;
+    }
+
+    &.active,
+    &.selected {
+        background: $ur-surface-soft;
+        border: 1.5px solid $ur-primary;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10);
+    }
+
+    .item-title {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        line-height: 1.35;
+    }
+
+    .item-sub {
+        display: block;
+        margin-top: 3px;
+        font-size: 12px;
+        color: $ur-text-muted;
+        line-height: 1.4;
+    }
+}
+
+// Pemisah baris tegas Judul (atas tebal) & Alamat/Tanggal (bawah sekunder)
+.item-judul-urban {
+    display: block !important;
+    margin: 0 !important;
+    font-size: 14px;
+    font-weight: 700;
+    color: $ur-text-primary;
+    line-height: 1.35;
+}
+
+.item-alamat-urban {
+    display: block !important;
+    margin: 4px 0 0 !important;
+    font-size: 12px;
+    font-weight: 400;
+    color: $ur-text-muted;
+    line-height: 1.4;
+}
+
+// Variasi lembut (Terbaru, Baru Diselesaikan, Catatan, Riwayat)
+.list-item-soft,
+.note-urban {
+    background: $ur-surface-soft;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-item;
+    padding: 14px 16px;
+    color: $ur-text-body;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+// Item Notifikasi (PDF Hal. 7 & Hal. 18)
+.notif-urban {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: start;
+    background: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-item;
+    padding: 16px 20px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover { background: $ur-surface-soft; }
+
+    .notif-title {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        line-height: 1.4;
+    }
+
+    .notif-body {
+        grid-column: 1;
+        grid-row: 2;
+        margin: 0;
+        font-size: 13px;
+        color: $ur-text-muted;
+        line-height: 1.45;
+    }
+
+    .notif-time {
+        grid-column: 2;
+        grid-row: 1;
+        float: none;
+        font-size: 12px;
+        font-weight: 500;
+        color: $ur-text-muted;
+        white-space: nowrap;
+        padding-top: 2px;
+    }
+
+    &.unread {
+        background: $ur-blue-50;
+        border-color: $ur-blue-border-soft;
+
+        .notif-title::before {
+            content: "";
+            display: inline-block;
+            flex-shrink: 0;
+            width: 8px;
+            height: 8px;
+            margin-right: 12px;
+            border-radius: 50%;
+            background: $ur-primary;
+        }
+
+        .notif-body { padding-left: 20px; }
+    }
+}
+
+// Chip / tombol filter kapsul seragam (PDF Hal. 9–10)
+.chip-urban,
+.filter-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    min-height: 36px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 9999px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+
+    &:hover {
+        background: #F1F5F9;
+        border-color: #94A3B8;
+        color: $ur-text-primary;
+    }
+
+    &.active,
+    &.filter-pill-active {
+        background: #1D4ED8;
+        border-color: #1D4ED8;
+        color: #FFFFFF;
+        font-weight: 600;
+
+        &:hover {
+            background: #1E40AF;
+            border-color: #1E40AF;
+            color: #FFFFFF;
+        }
+    }
+}
+
+.filter-pill-active {
+    background: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+
+    &:hover,
+    &:focus {
+        background: #1E40AF !important;
+        border-color: #1E40AF !important;
+        color: #FFFFFF !important;
+    }
+}
+
+// Placeholder foto besar & dropzone unggah foto
+.foto-placeholder-urban {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 200px;
+    background: $ur-blue-100;
+    border: 1px solid $ur-blue-border-soft;
+    border-radius: $ur-radius-item;
+    color: $ur-primary;
+    font-size: 14px;
+    font-weight: 700;
+    overflow: hidden;
+    padding: 16px;
+    text-align: center;
+
+    img {
+        width: 100%;
+        height: 100%;
+        max-height: 320px;
+        object-fit: cover;
+        border-radius: $ur-radius-control;
+    }
+}
+
+.dropzone-urban {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 108px;
+    padding: 20px 24px;
+    margin: 4px 0 8px;
+    background: $ur-surface-soft;
+    border: 1.5px dashed $ur-blue-border;
+    border-radius: $ur-radius-item;
+    color: $ur-primary;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+        background: $ur-blue-50;
+        border-color: $ur-primary;
+    }
+
+    .mx-dataview,
+    .mx-dataview-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mx-imageuploader {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 0;
+
+        .mx-fileinput-upload-button,
+        .btn {
+            background: $ur-surface;
+            border: 1px solid $ur-btn-outline-border;
+            color: $ur-primary;
+            border-radius: $ur-radius-control;
+            padding: 7px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 36px;
+
+            &:hover {
+                background: $ur-blue-50;
+                border-color: $ur-primary;
+            }
+        }
+
+        .mx-compound-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        input.form-control {
+            max-width: 340px;
+            height: 36px;
+            min-height: 36px;
+            text-align: center;
+            background: $ur-surface;
+            font-size: 13px;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: $ur-radius-control;
+            border: 1px solid $ur-border-card;
+            object-fit: cover;
+            margin-top: 6px;
+        }
+    }
+}
+
+// Banner peringatan kuning (EditLaporan) & sukses hijau (LupaPassword)
+.banner-info-urban {
+    display: block;
+    width: 100%;
+    background: $ur-info-bg;
+    border: 1px solid $ur-info-border;
+    border-radius: $ur-radius-control;
+    color: $ur-info-text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+}
+
+.banner-success-urban {
+    display: block;
+    width: 100%;
+    background: $ur-success-bg;
+    border: 1px solid $ur-success-border;
+    border-radius: $ur-radius-control;
+    color: $ur-success-text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    padding: 11px 14px;
+    text-align: center;
+}
+
+// Bintang penilaian emas (#F59E0B - PDF Hal. 12)
+.rating-star-urban {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-control;
+    background: $ur-surface-soft;
+    color: $ur-slate-light;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+        transform: translateY(-1px);
+        border-color: $ur-info-border;
+    }
+
+    &.active {
+        background: $ur-info-bg;
+        border-color: $ur-info-border;
+        color: $brand-warning;
+    }
+}
+
+// ---- Timeline & Stepper Progres Horizontal 4-Tahap (PDF Hal. 10) ------------
+// Mendukung 2 struktur DOM Mendix sekaligus:
+// (A) DivContainer dengan anak langsung .timeline-step (seperti .mx-name-progresStatus)
+// (B) ListView dengan > ul > li > .timeline-step (seperti .mx-name-lstRiwayat)
+.timeline-urban {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ur-step;
+
+    & > ul {
+        position: relative;
+        margin: 0;
+        padding: 0 0 0 36px;
+        list-style: none;
+        counter-reset: ur-step;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 13px;
+            width: 2px;
+            background: $ur-slate-light;
+        }
+    }
+
+    .timeline-step {
+        position: relative;
+        counter-increment: ur-step;
+        padding: 0 0 20px;
+        color: $ur-text-muted;
+        font-size: 13px;
+        font-weight: 500;
+
+        &::before {
+            content: counter(ur-step);
+            position: absolute;
+            left: -36px;
+            top: -2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: $ur-surface;
+            border: 2px solid $ur-slate-light;
+            border-radius: 50%;
+            color: $ur-text-muted;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .step-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: $ur-text-primary;
+        }
+
+        .step-time {
+            display: block;
+            margin-top: 2px;
+            font-size: 12px;
+            color: $ur-text-muted;
+        }
+
+        &.done {
+            color: $ur-text-primary;
+            font-weight: 700;
+
+            &::before {
+                content: "\2713";
+                background: $ur-primary;
+                border-color: $ur-primary;
+                color: #FFFFFF;
+            }
+        }
+
+        &.current {
+            color: $ur-primary;
+            font-weight: 700;
+
+            .step-label { color: $ur-primary; }
+
+            &::before {
+                content: counter(ur-step);
+                background: $ur-primary;
+                border-color: $ur-primary;
+                color: #FFFFFF;
+            }
+        }
+    }
+
+    // Varian horizontal (PDF Hal. 10: 1 Diajukan -> 2 Diverifikasi -> 3 Diproses -> 4 Selesai)
+    &.timeline-urban-horizontal {
+        padding: 12px 0 8px;
+
+        // (A) Direct-children mode (DivContainer .mx-name-progresStatus)
+        &:not(.mx-listview) {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0;
+            margin: 12px 0 20px;
+
+            & > .timeline-step {
+                flex: 1 1 0;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 0 6px;
+                position: relative;
+
+                // Garis penghubung horizontal antar-tahap (abu-abu default, biru saat .done)
+                &:not(:last-child)::after {
+                    content: "";
+                    position: absolute;
+                    top: 13px;
+                    left: 50%;
+                    width: 100%;
+                    height: 2px;
+                    background: $ur-slate-light;
+                    z-index: 1;
+                }
+
+                &.done:not(:last-child)::after {
+                    background: $ur-primary;
+                }
+
+                &::before {
+                    position: relative;
+                    left: auto;
+                    top: auto;
+                    margin: 0 auto 8px;
+                }
+            }
+        }
+
+        // (B) ListView mode (ul > li > .timeline-step)
+        & > ul {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 0;
+            gap: 8px;
+
+            &::before {
+                top: 14px;
+                bottom: auto;
+                left: 8%;
+                right: 8%;
+                width: auto;
+                height: 2px;
+                background: $ur-primary;
+            }
+
+            & > li {
+                flex: 1 1 0;
+                min-width: 0;
+                margin: 0 !important;
+                padding: 0 4px !important;
+                text-align: center;
+                position: relative;
+                z-index: 1;
+            }
+
+            .timeline-step {
+                padding: 0;
+                text-align: center;
+
+                &::before {
+                    position: relative;
+                    left: auto;
+                    top: auto;
+                    margin: 0 auto 8px;
+                }
+            }
+        }
+    }
+}
+
+// Bingkai peta, panel melayang, & pop-up detail pin peta
+.map-wrapper-urban {
+    position: relative;
+    background: #E8EEF9;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    overflow: hidden;
+    min-height: 320px;
+
+    > div,
+    .mx-leaflet,
+    .mx-google-map,
+    .widget-maps {
+        border-radius: $ur-radius-card;
+        min-height: inherit;
+    }
+
+    &.map-full {
+        border: 0;
+        border-radius: 0;
+        min-height: calc(100vh - #{$ur-topbar-height});
+        height: calc(100vh - #{$ur-topbar-height});
+
+        > div.widget-maps,
+        .mx-leaflet,
+        .mx-google-map,
+        .widget-maps {
+            border-radius: 0;
+            height: 100%;
+            min-height: calc(100vh - #{$ur-topbar-height});
+        }
+    }
+
+    // Pop-up kartu detail pin di tengah peta (PDF Hal. 4)
+    .leaflet-popup-content-wrapper,
+    .map-popup-urban {
+        background: $ur-surface;
+        border: 1px solid $ur-border-card;
+        border-radius: $ur-radius-card;
+        box-shadow: $ur-shadow-floating;
+        padding: 14px;
+        color: $ur-text-body;
+        font-family: $font-family-base;
+
+        .btn-primary {
+            width: 100%;
+            margin-top: 10px;
+        }
+    }
+}
+
+.panel-floating-urban {
+    background-color: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    box-shadow: $ur-shadow-floating;
+    padding: 20px;
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    width: 280px;
+    max-height: calc(100vh - #{$ur-topbar-height} - 40px);
+    overflow-y: auto;
+    z-index: 500;
+
+    &.panel-left  { left: 20px; width: 280px; }
+    &.panel-right { right: 20px; width: 300px; }
+
+    @media (max-width: $screen-md) {
+        position: static;
+        width: 100% !important;
+        max-height: none;
+        margin: 12px 0;
+    }
+}
+
+.page-center-urban {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - #{$ur-topbar-height} - 24px);
+    padding: 32px 16px;
+}
+
+.card-narrow-440 {
+    width: 100%;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card-narrow-760 {
+    width: 100%;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-row-urban {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 16px;
+}
+
+// =============================================================================
+// 2. HALAMAN AUTENTIKASI (Login, Daftar, LupaPassword — PDF Hal. 1–3)
+// =============================================================================
+
+.mx-name-wrapLogin.page-center-urban {
+    padding: 36px 16px;
+
+    .mx-name-cardLogin {
+        max-width: 440px;
+        padding: 32px;
+        border-radius: $ur-radius-auth;
+        margin-bottom: 0;
+
+        .mx-name-txtJudulLogin {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 22px;
+
+            &::before {
+                content: "";
+                display: block;
+                width: 50px;
+                height: 50px;
+                margin: 0 auto 12px;
+                border-radius: 50%;
+                background-color: $ur-blue-100;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='9' width='6' height='11' rx='1.5'/%3E%3Crect x='9' y='6' width='6' height='14' rx='1.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='2.5'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: 24px 24px;
+            }
+        }
+
+        .mx-name-txtLoginError {
+            background: $ur-danger-bg;
+            border-color: $ur-danger-border;
+            color: $ur-danger-text;
+            margin-bottom: 16px;
+        }
+
+        .form-control { height: 44px; }
+
+        .mx-name-btnMasuk {
+            width: 100%;
+            height: 44px;
+            margin-top: 6px;
+            font-weight: 700;
+        }
+
+        .mx-name-linksLogin {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+            margin-top: 12px;
+            text-align: center;
+
+            .mx-name-lnkDaftar {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 44px;
+                background: $ur-surface;
+                border: 1px solid $ur-btn-outline-border;
+                border-radius: $ur-radius-control;
+                color: $ur-primary;
+                font-size: 14px;
+                font-weight: 700;
+                text-decoration: none;
+                transition: background-color 0.15s ease, border-color 0.15s ease;
+
+                &:hover {
+                    background: $ur-blue-50;
+                    border-color: $ur-primary;
+                }
+            }
+
+            .mx-name-lnkLupaPassword {
+                display: inline-block;
+                margin-top: 4px;
+                font-size: 13px;
+                font-weight: 600;
+                color: $ur-primary;
+
+                &:hover {
+                    color: $ur-primary-hover;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+.mx-name-cardDaftar.card-urban {
+    width: 100%;
+    max-width: 440px;
+    margin: 24px auto 32px;
+    padding: 32px;
+    border-radius: $ur-radius-auth;
+
+    .mx-name-judulDaftar {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        margin: 0 0 22px;
+
+        &::before {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background-color: $ur-blue-100;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='9' width='6' height='11' rx='1.5'/%3E%3Crect x='9' y='6' width='6' height='14' rx='1.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='2.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 24px 24px;
+        }
+    }
+
+    .mx-name-dvPengguna {
+        .form-group { margin-bottom: 14px; }
+        .form-control { height: 44px; }
+
+        .mx-dataview-controls {
+            padding-top: 14px;
+            margin-top: 6px;
+            justify-content: center;
+
+            .mx-name-btnDaftar {
+                width: 100%;
+                height: 44px;
+                font-weight: 700;
+            }
+        }
+    }
+}
+
+.mx-name-cardLupa.card-urban {
+    width: 100%;
+    max-width: 440px;
+    margin: 44px auto 32px;
+    padding: 32px;
+    border-radius: $ur-radius-auth;
+    gap: 16px;
+
+    .mx-name-judulLupa {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        margin: 0;
+    }
+
+    .mx-name-petunjukLupa {
+        text-align: center;
+        font-size: 13px;
+        color: $ur-text-muted;
+        margin: -4px 0 4px;
+    }
+
+    .mx-name-tbEmailReset {
+        margin-bottom: 0;
+        .form-control { height: 44px; }
+    }
+
+    .mx-name-pesanSukses { margin: 2px 0; }
+
+    .mx-name-btnKembaliLogin {
+        width: 100%;
+        height: 44px;
+        font-weight: 700;
+    }
+}
+
+// =============================================================================
+// 3. PORTAL WARGA & PUBLIK (Peta, BuatLaporan, Transparansi, Notifikasi, Profil)
+// =============================================================================
+
+// Peta (PDF Hal. 4)
+.mx-name-wadahPeta.map-wrapper-urban {
+    position: relative;
+    width: 100%;
+
+    .mx-name-panelKiri {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 280px;
+        padding: 20px;
+
+        .mx-name-txtJudulFilter {
+            font-size: 17px;
+            font-weight: 700;
+            color: $ur-text-primary;
+            margin: 0 0 4px;
+        }
+
+        .mx-name-txtLabelKategori,
+        .mx-name-txtLabelStatus {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: $ur-text-label;
+            margin: 6px 0 2px;
+        }
+
+        .mx-name-daftarKategori,
+        .mx-name-daftarStatus {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            gap: 8px !important;
+
+            .chip-urban {
+                padding: 5px 12px;
+                font-size: 12px;
+                font-weight: 600;
+                border-radius: $ur-radius-pill;
+            }
+        }
+
+        .mx-name-chipStDiajukan {
+            background: $ur-status-diajukan;
+            border-color: $ur-status-diajukan;
+            color: #FFFFFF;
+            &:hover { opacity: 0.9; color: #FFFFFF; background: $ur-status-diajukan; }
+        }
+
+        .mx-name-chipStDiverifikasi {
+            background: $ur-status-diverifikasi;
+            border-color: $ur-status-diverifikasi;
+            color: #FFFFFF;
+            &:hover { opacity: 0.9; color: #FFFFFF; background: $ur-status-diverifikasi; }
+        }
+
+        .mx-name-chipStDiproses {
+            background: $ur-status-diproses;
+            border-color: $ur-status-diproses;
+            color: #FFFFFF;
+            &:hover { opacity: 0.9; color: #FFFFFF; background: $ur-status-diproses; }
+        }
+
+        .mx-name-chipStSelesai {
+            background: $ur-status-selesai;
+            border-color: $ur-status-selesai;
+            color: #FFFFFF;
+            &:hover { opacity: 0.9; color: #FFFFFF; background: $ur-status-selesai; }
+        }
+
+        .mx-name-chipStDitolak {
+            background: $ur-status-ditolak;
+            border-color: $ur-status-ditolak;
+            color: #FFFFFF;
+            &:hover { opacity: 0.9; color: #FFFFFF; background: $ur-status-ditolak; }
+        }
+    }
+
+    .mx-name-panelKanan {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        padding: 20px;
+
+        .mx-name-txtJudulTerbaru {
+            font-size: 17px;
+            font-weight: 700;
+            color: $ur-text-primary;
+            margin: 0 0 14px;
+            flex-shrink: 0;
+        }
+
+        .mx-name-lstTerbaru {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            min-height: 0;
+
+            & > ul > li { margin-bottom: 10px; }
+        }
+
+        .mx-name-itemTerbaru.list-item-soft {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 10px;
+            row-gap: 4px;
+            align-items: center;
+            padding: 12px 14px;
+            background: $ur-surface-soft;
+            border: 1px solid $ur-border-card;
+            border-radius: $ur-radius-item;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+
+            &:hover {
+                background: $ur-blue-50;
+                border-color: $ur-blue-border;
+            }
+
+            .mx-name-txtJudulTerbaruItem {
+                grid-column: 1;
+                grid-row: 1;
+                display: block;
+                font-size: 13px;
+                font-weight: 700;
+                color: $ur-text-primary;
+                line-height: 1.3;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .mx-name-txtAlamatTerbaruItem {
+                grid-column: 1;
+                grid-row: 2;
+                display: block;
+                font-size: 12px;
+                color: $ur-text-muted;
+                line-height: 1.3;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .mx-name-txtStatusTerbaruItem {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+                align-self: center;
+                min-width: 72px;
+                padding: 3px 10px;
+                font-size: 11px;
+            }
+        }
+
+        .mx-name-btnBuatLaporan {
+            width: 100%;
+            height: 44px;
+            margin-top: 14px !important;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+    }
+
+    // Kartu Pop-up Detail Laporan di Tengah Peta (PDF Hal. 4)
+    // Override top/bottom .panel-floating-urban agar tinggi kartu otomatis mengikuti konten
+    .mx-name-kartuDetailPeta,
+    .mx-name-kartuDetailPeta.panel-floating-urban {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translate(-50%, -50%) !important;
+        width: 320px !important;
+        max-width: 320px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: calc(100vh - #{$ur-topbar-height} - 64px);
+        padding: 16px !important;
+        background: $ur-surface;
+        border: 1px solid $ur-border-card;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12) !important;
+        overflow-y: auto;
+        z-index: 520;
+
+        @media (max-width: $screen-md) {
+            position: static !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 12px 0;
+        }
+
+        .mx-name-dvDetailPeta {
+            height: auto !important;
+            min-height: 0 !important;
+
+            .mx-dataview-message {
+                min-height: 0 !important;
+                padding: 12px 8px;
+                margin: 0;
+                text-align: center;
+                font-size: 13px;
+                color: $ur-text-muted;
+                background: transparent;
+            }
+
+            > .mx-dataview-content {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                column-gap: 10px;
+                row-gap: 6px;
+                align-items: center;
+            }
+
+            // 1. Kotak thumbnail Foto di atas
+            .mx-name-txtDetailFoto,
+            .foto-placeholder-urban {
+                grid-column: 1 / -1;
+                grid-row: 1;
+                width: 100%;
+                min-height: 112px !important;
+                height: 112px;
+                margin: 0 0 6px !important;
+                padding: 12px;
+                border-radius: 8px;
+                font-size: 13px;
+            }
+
+            // 2. Judul laporan tebal
+            .mx-name-txtDetailJudul {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                margin: 0 !important;
+                font-size: 15px;
+                font-weight: 700;
+                color: $ur-text-primary;
+                line-height: 1.35;
+            }
+
+            // 3. Baris meta (Kategori · Tanggal) sejajar dengan pill badge status
+            .mx-name-txtDetailKategoriTanggal {
+                grid-column: 1;
+                grid-row: 3;
+                margin: 0 !important;
+                font-size: 12px;
+                color: $ur-text-muted;
+                line-height: 1.35;
+                min-width: 0;
+            }
+
+            .mx-name-txtDetailStatus {
+                grid-column: 2;
+                grid-row: 3;
+                justify-self: end;
+                align-self: center;
+                min-width: 72px;
+                padding: 3px 10px;
+                font-size: 11px;
+                margin: 0 !important;
+            }
+
+            // 4. Alamat singkat
+            .mx-name-txtDetailAlamat {
+                grid-column: 1 / -1;
+                grid-row: 4;
+                margin: 2px 0 0 !important;
+                font-size: 12px;
+                color: $ur-text-muted;
+                line-height: 1.4;
+            }
+
+            // 5. Deskripsi singkat 2 baris
+            .mx-name-txtDetailDeskripsi {
+                grid-column: 1 / -1;
+                grid-row: 5;
+                margin: 2px 0 0 !important;
+                font-size: 13px;
+                color: $ur-text-body;
+                line-height: 1.45;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            // 6. Tombol Lihat Detail penuh
+            .mx-name-btnLihatDetail {
+                grid-column: 1 / -1;
+                grid-row: 6;
+                width: 100%;
+                margin-top: 12px !important;
+                margin-bottom: 0 !important;
+                padding: 10px 16px;
+                min-height: 40px;
+                border-radius: 8px;
+                background: #1D4ED8 !important;
+                border: 1px solid #1D4ED8 !important;
+                color: #FFFFFF !important;
+                font-size: 14px;
+                font-weight: 600;
+
+                &:hover,
+                &:focus {
+                    background: #1E40AF !important;
+                    border-color: #1E40AF !important;
+                    color: #FFFFFF !important;
+                }
+            }
+        }
+    }
+}
+
+// BuatLaporan (PDF Hal. 5) & EditLaporan (PDF Hal. 11) — Grid 2 Kolom (1.2fr 1fr, gap 24px)
+.mx-layoutgrid:has(.mx-name-cardForm) > .row,
+.mx-layoutgrid:has(.mx-name-cardEdit) > .row {
+    @media (min-width: $screen-md) {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 24px;
+        margin: 0;
+        align-items: start;
+
+        & > [class*="col-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0;
+        }
+    }
+}
+
+.mx-name-cardForm.card-urban,
+.mx-name-cardEdit.card-urban {
+    padding: 28px 32px 32px;
+    border-radius: $ur-radius-card;
+    margin-bottom: 0;
+
+    @media (max-width: $screen-sm) {
+        padding: 22px 18px;
+        margin-bottom: 20px;
+    }
+
+    .page-title-urban {
+        font-size: 24px;
+        margin-bottom: 16px;
+    }
+
+    .mx-name-bannerPeringatan {
+        background: $ur-info-bg !important;
+        border: 1px solid $ur-info-border;
+        border-radius: $ur-radius-control;
+        padding: 10px 14px !important;
+        margin-bottom: 18px !important;
+        color: $ur-info-text;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .mx-name-bannerInfo {
+        margin-top: 0;
+        margin-bottom: 0;
+        color: $ur-info-text;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .mx-name-dataViewLaporan,
+    .mx-name-dvEdit {
+        .form-group { margin-bottom: 16px; }
+
+        .mx-name-taDeskripsi textarea,
+        .mx-name-taDeskripsiEdit textarea {
+            min-height: 108px;
+        }
+
+        .mx-name-dropzoneFoto,
+        .mx-name-dropzoneFotoEdit {
+            margin-top: 6px;
+            margin-bottom: 8px;
+
+            .mx-name-textDropzone,
+            .mx-name-textDropzoneEdit {
+                display: block;
+                font-size: 14px;
+                font-weight: 700;
+                color: $ur-primary;
+            }
+        }
+
+        .mx-dataview-controls {
+            padding-top: 18px;
+            margin-top: 6px;
+            border-top: 0;
+            justify-content: flex-start;
+
+            .mx-name-tombolForm,
+            .mx-name-tombolEdit {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 12px;
+
+                .btn-primary {
+                    min-width: 148px;
+                    height: 42px;
+                    font-weight: 700;
+                }
+
+                .btn-default {
+                    min-width: 108px;
+                    height: 42px;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}
+
+// Kolom kanan BuatLaporan & EditLaporan: Kartu Pratinjau / Lokasi (.mx-name-cardPratinjau)
+.mx-name-cardPratinjau.card-urban {
+    padding: 28px 28px 30px;
+    border-radius: $ur-radius-card;
+    position: sticky;
+    top: 20px;
+
+    .mx-name-judulPratinjau {
+        font-size: 17px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        margin: 0 0 16px;
+    }
+
+    .mx-name-dvPratinjau {
+        background: $ur-surface-soft;
+        border: 1px solid $ur-border-card;
+        border-radius: $ur-radius-item;
+        padding: 18px 20px;
+
+        .mx-name-teksPratinjauJudul {
+            font-size: 15px;
+            font-weight: 700;
+            color: $ur-text-primary;
+            margin: 0 0 6px;
+            line-height: 1.4;
+        }
+
+        .mx-name-teksPratinjauAlamat {
+            font-size: 13px;
+            color: $ur-text-muted;
+            margin: 0 0 12px;
+            line-height: 1.5;
+        }
+
+        .mx-name-kotakPeta,
+        .mx-name-kotakPetaEdit {
+            min-height: 180px;
+            margin: 12px 0 !important;
+            background: #EFF6FF;
+            border: 1px dashed #93C5FD;
+            border-radius: 10px;
+        }
+
+        .mx-name-teksKoordinat,
+        .mx-name-teksKoordinatEdit {
+            font-size: 12px;
+            color: $ur-text-muted;
+            margin: 8px 0 12px !important;
+        }
+
+        .mx-name-btnDeteksiLokasi,
+        .mx-name-btnDeteksiLokasiEdit {
+            width: 100%;
+            min-height: 40px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #1D4ED8;
+            font-weight: 600;
+
+            &:hover,
+            &:focus {
+                background: #EFF6FF;
+                border-color: #1D4ED8;
+                color: #1D4ED8;
+            }
+        }
+    }
+}
+
+// Transparansi Publik (PDF Hal. 6) — Baris 1: 3 KPI, Baris 2: Grid 2 Kolom (1fr 1fr)
+.mx-name-dvStatistik {
+    .mx-name-kpiGrid {
+        padding: 0;
+
+        & > .row {
+            margin-left: -10px;
+            margin-right: -10px;
+
+            & > [class*="col-"] {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+    }
+}
+
+.mx-layoutgrid:has(.mx-name-cardGrafik) > .row:nth-child(2) {
+    @media (min-width: $screen-md) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin: 0;
+        align-items: stretch;
+
+        & > [class*="col-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+    }
+}
+
+.mx-name-cardGrafik.card-urban {
+    padding: 24px 26px;
+    border-radius: $ur-radius-card;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+
+    .mx-name-judulGrafik {
+        display: block;
+        font-size: 17px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        margin: 0 0 18px;
+    }
+
+    .mx-name-grafikLaporan {
+        flex: 1 1 auto;
+        min-height: 300px;
+    }
+}
+
+.mx-name-cardSelesai.card-urban {
+    padding: 24px 26px;
+    border-radius: $ur-radius-card;
+    flex: 1 1 auto;
+
+    .mx-name-judulSelesai {
+        display: block;
+        font-size: 17px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        margin: 0 0 18px;
+    }
+
+    .mx-name-lstSelesai > ul > li {
+        margin-bottom: 12px;
+    }
+
+    .mx-name-itemSelesai.list-item-soft {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        background: $ur-surface;
+        border: 1px solid $ur-border-card;
+        border-radius: $ur-radius-item;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+
+        &:hover {
+            background: $ur-surface-soft;
+            border-color: #CBD5E1;
+        }
+
+        .mx-name-itemSelesaiTeks {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .mx-name-txtJudulSelesai {
+            display: block !important;
+            margin: 0 !important;
+            font-size: 14px;
+            font-weight: 700;
+            color: $ur-text-primary;
+            line-height: 1.35;
+        }
+
+        .mx-name-txtAlamatSelesai {
+            display: block !important;
+            margin: 0 !important;
+            font-size: 12px;
+            color: $ur-text-muted;
+            line-height: 1.4;
+        }
+
+        .mx-name-txtStatusSelesai { flex-shrink: 0; }
+    }
+}
+
+// Notifikasi Warga & Admin (PDF Hal. 7 & Hal. 18 — max-width 860px)
+.mx-layoutgrid:has(.mx-name-kartuNotifikasi) {
+    max-width: 860px !important;
+}
+
+.mx-name-kartuNotifikasi.card-urban {
+    padding: 26px 28px;
+    border-radius: $ur-radius-card;
+
+    .mx-name-listNotifikasi > ul > li {
+        margin-bottom: 12px;
+    }
+
+    // Jika ada tombol "Tandai semua dibaca" di dalam kartu, sejajarkan di kanan bawah
+    & > .btn,
+    & > .mx-actionbutton {
+        display: inline-flex;
+        margin-top: 16px;
+        margin-left: auto;
+    }
+}
+
+// Profil (PDF Hal. 8 — max-width 720px, Simpan kiri & Keluar merah kanan)
+.mx-layoutgrid:has(.mx-name-kartuProfil) {
+    max-width: 1020px !important;
+}
+
+.mx-name-kartuProfil.card-urban {
+    max-width: 720px;
+    padding: 30px 32px;
+    border-radius: $ur-radius-card;
+
+    @media (max-width: $screen-sm) {
+        padding: 22px 18px;
+    }
+
+    .mx-name-dvProfil {
+        .form-group { margin-bottom: 16px; }
+        .mx-name-taAlamat textarea { min-height: 88px; }
+
+        .mx-dataview-controls {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding-top: 18px;
+            margin-top: 8px;
+            border-top: 0;
+
+            .mx-name-btnSimpan {
+                min-width: 148px;
+                height: 42px;
+                padding: 0 20px;
+                border-radius: 8px;
+                background: #1D4ED8 !important;
+                border-color: #1D4ED8 !important;
+                color: #FFFFFF !important;
+                font-size: 14px;
+                font-weight: 600;
+
+                &:hover,
+                &:focus {
+                    background: #1E40AF !important;
+                    border-color: #1E40AF !important;
+                }
+            }
+
+            .mx-name-btnUbahSandi {
+                min-width: 136px;
+                height: 42px;
+                padding: 0 18px;
+                border-radius: 8px;
+                background: #FFFFFF !important;
+                border: 1px solid #CBD5E1 !important;
+                color: #334155 !important;
+                font-size: 14px;
+                font-weight: 600;
+
+                &:hover,
+                &:focus {
+                    background: #F8FAFC !important;
+                    border-color: #1D4ED8 !important;
+                    color: #1D4ED8 !important;
+                }
+            }
+
+            .mx-name-btnKeluar {
+                min-width: 116px;
+                height: 42px;
+                padding: 0 20px;
+                border-radius: 8px;
+                background: #DC2626 !important;
+                border: 1px solid #DC2626 !important;
+                color: #FFFFFF !important;
+                font-size: 14px;
+                font-weight: 600;
+                margin-left: auto;
+
+                &:hover,
+                &:focus {
+                    background: #B91C1C !important;
+                    border-color: #B91C1C !important;
+                    color: #FFFFFF !important;
+                }
+
+                @media (max-width: $screen-xs) {
+                    margin-left: 0;
+                }
+            }
+        }
+    }
+}
+
+.mx-name-infoProfil {
+    background: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    box-shadow: $ur-shadow-card;
+    padding: 20px 22px;
+    margin-top: 46px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: $ur-text-muted;
+
+    @media (max-width: $screen-md) {
+        margin-top: 0;
+    }
+}
+
+// =============================================================================
+// 4. DETAIL PENGADUAN WARGA (LaporanSaya, BeriPenilaian — PDF Hal. 9–12)
+// =============================================================================
+
+.mx-name-barisFilter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px !important;
+
+    .chip-urban,
+    .filter-pill,
+    .btn {
+        border-radius: 9999px !important;
+        padding: 8px 18px !important;
+        min-height: 36px;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        border: 1px solid #CBD5E1 !important;
+        background: #FFFFFF !important;
+        color: #334155 !important;
+        box-shadow: none !important;
+        transition: all 0.15s ease;
+
+        &:hover,
+        &:focus {
+            background: #F1F5F9 !important;
+            border-color: #94A3B8 !important;
+            color: #0F172A !important;
+        }
+
+        &.active,
+        &.filter-pill-active {
+            background: #1D4ED8 !important;
+            border-color: #1D4ED8 !important;
+            color: #FFFFFF !important;
+            font-weight: 600 !important;
+
+            &:hover,
+            &:focus {
+                background: #1E40AF !important;
+                border-color: #1E40AF !important;
+                color: #FFFFFF !important;
+            }
+        }
+    }
+}
+
+// Grid 2 kolom presisi: 360px 1fr, gap 20px (PDF Hal. 9–10)
+.mx-layoutgrid:has(.mx-name-lstLaporanSaya) > .row:nth-child(2) {
+    @media (min-width: $screen-md) {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 20px;
+        margin: 0;
+        align-items: start;
+
+        & > [class*="col-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0;
+        }
+    }
+}
+
+.mx-name-lstLaporanSaya.mx-listview {
+    & > ul > li {
+        margin-bottom: 12px;
+
+        // Kartu aktif terpilih: border #2563EB & latar #F8FAFC (PDF Hal. 10)
+        &.selected .mx-name-itemLaporan.list-item-urban {
+            background: $ur-surface-soft;
+            border: 1.5px solid $ur-primary;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10);
+        }
+    }
+
+    .mx-name-itemLaporan.list-item-urban {
+        .mx-name-itemTeks {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+    }
+}
+
+.mx-name-kartuDetail.card-urban {
+    padding: 26px 28px;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+
+    .mx-name-dvDetailLaporan {
+        flex: 1 1 auto;
+
+        .mx-dataview-message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            background: transparent;
+            color: $ur-text-muted;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+
+            &::before {
+                content: "";
+                display: block;
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                background: $ur-blue-50;
+                border: 1px solid $ur-blue-border-soft;
+                margin-bottom: 14px;
+            }
+        }
+
+        .mx-name-headerDetail {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px !important;
+        }
+
+        .mx-name-txtDetailJudul {
+            font-size: 22px;
+            font-weight: 700;
+            color: $ur-text-primary;
+            margin: 0;
+        }
+
+        .mx-name-txtDetailStatus { margin-bottom: 14px; }
+
+        .mx-name-progresStatus {
+            margin: 14px 0 20px;
+            padding: 14px 8px 10px;
+            border-top: 1px solid $ur-border-subtle;
+            border-bottom: 1px solid $ur-border-subtle;
+        }
+
+        .mx-name-txtDetailDeskripsi {
+            display: block;
+            background: $ur-surface-soft;
+            border: 1px solid $ur-border-card;
+            border-radius: $ur-radius-item;
+            padding: 14px 16px;
+            margin: 8px 0 18px;
+            font-size: 14px;
+            color: $ur-text-body;
+            line-height: 1.55;
+        }
+
+        .mx-name-boxFoto,
+        .mx-name-boxCatatan {
+            background: $ur-surface-soft !important;
+            border: 1px solid $ur-border-card;
+            border-radius: $ur-radius-item;
+            padding: 16px 18px !important;
+            margin-bottom: 16px !important;
+
+            h4 {
+                font-size: 14px;
+                font-weight: 700;
+                color: $ur-text-primary;
+                margin: 0 0 10px;
+            }
+        }
+
+        .mx-name-btnEditLaporan {
+            height: 40px;
+            padding: 8px 18px;
+            margin: 0;
+            border-radius: 8px;
+            background: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #1D4ED8 !important;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+
+            &:hover,
+            &:focus {
+                background: #EFF6FF !important;
+                border-color: #1D4ED8 !important;
+                color: #1D4ED8 !important;
+            }
+        }
+
+        .mx-name-barisAksiBawah {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid $ur-border-card;
+        }
+
+        .mx-name-btnBatalkanLaporan,
+        .btn-batalkan-urban {
+            height: 40px;
+            padding: 8px 18px;
+            border-radius: 8px;
+            background: #FFFFFF !important;
+            border: 1px solid #DC2626 !important;
+            color: #DC2626 !important;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+
+            &:hover,
+            &:focus {
+                background: #FEF2F2 !important;
+                border-color: #B91C1C !important;
+                color: #B91C1C !important;
+            }
+        }
+
+        .mx-name-btnBeriPenilaian,
+        .btn-penilaian-urban {
+            height: 40px;
+            padding: 8px 20px;
+            margin-bottom: 0;
+            border-radius: 8px;
+            background: #1D4ED8 !important;
+            border: 1px solid #1D4ED8 !important;
+            color: #FFFFFF !important;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+
+            &:hover,
+            &:focus {
+                background: #1E40AF !important;
+                border-color: #1E40AF !important;
+                color: #FFFFFF !important;
+            }
+        }
+
+        .mx-name-txtJudulRiwayat {
+            font-size: 15px;
+            font-weight: 700;
+            color: $ur-text-primary;
+            margin: 12px 0 16px;
+            padding-top: 18px;
+            border-top: 1px solid $ur-border-card;
+        }
+
+        .mx-name-lstRiwayat { margin-top: 10px; }
+    }
+}
+
+// Modal Beri Penilaian (PDF Hal. 12)
+.mx-name-judulNilai {
+    font-size: 20px;
+    font-weight: 700;
+    color: $ur-text-primary;
+    margin: 0 0 16px;
+}
+
+.mx-name-barisBintang {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px !important;
+}
+
+.mx-name-dvPenilaian {
+    .mx-name-taUlasan textarea { min-height: 96px; }
+
+    .mx-dataview-controls {
+        padding-top: 14px;
+        justify-content: flex-start;
+
+        .mx-name-btnKirimNilai {
+            min-width: 152px;
+            height: 42px;
+            font-weight: 700;
+        }
+    }
+}
+
+// =============================================================================
+// 5. PORTAL ADMIN (Dashboard, DetailLaporan, Statistik, EksporData — Hal. 13–18)
+// =============================================================================
+
+// Dashboard / Laporan Masuk (PDF Hal. 13)
+.mx-name-judulDashboard.page-title-urban {
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.mx-name-dgLaporan.widget-datagrid {
+    .widget-datagrid-top-bar {
+        padding: 14px 18px;
+        border-bottom: 1px solid $ur-border-card;
+        background: $ur-surface;
+        gap: 12px;
+    }
+
+    .widget-datagrid-content {
+        overflow-x: auto !important;
+        padding-bottom: 8px;
+    }
+
+    .widget-datagrid-grid {
+        .th:nth-child(1),
+        .tr .td:nth-child(1) {
+            min-width: 90px;
+            white-space: nowrap;
+        }
+
+        .tr .td:nth-child(1) {
+            color: $ur-text-muted;
+            font-weight: 500;
+        }
+
+        .th:nth-child(2),
+        .tr .td:nth-child(2) {
+            min-width: 220px;
+        }
+
+        .tr .td:nth-child(2) {
+            color: $ur-text-primary;
+            font-weight: 700;
+
+            > .td-text {
+                white-space: normal;
+                line-height: 1.4;
+            }
+        }
+
+        .th:nth-child(3),
+        .tr .td:nth-child(3) {
+            min-width: 120px;
+            white-space: nowrap;
+        }
+
+        .th:nth-child(4),
+        .tr .td:nth-child(4) {
+            min-width: 132px;
+            white-space: nowrap;
+        }
+
+        .th:nth-child(5),
+        .tr .td:nth-child(5) {
+            min-width: 112px;
+            white-space: nowrap;
+        }
+
+        .th:nth-child(6),
+        .tr .td:nth-child(6) {
+            min-width: 128px;
+            white-space: nowrap;
+        }
+
+        .th:nth-child(7),
+        .tr .td:nth-child(7) {
+            min-width: 148px;
+            white-space: nowrap;
+        }
+
+        .th:last-child,
+        .tr .td:last-child {
+            min-width: 116px !important;
+            padding-right: 22px !important;
+            white-space: nowrap;
+            justify-content: center;
+        }
+    }
+
+    .mx-name-btnLihat {
+        padding: 6px 14px !important;
+        min-width: 72px;
+        min-height: 34px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 6px !important;
+        background: #FFFFFF !important;
+        color: #1D4ED8 !important;
+        font-size: 13px;
+        font-weight: 500 !important;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+        &:hover,
+        &:focus {
+            background: #EFF6FF !important;
+            border-color: #1D4ED8 !important;
+            color: #1D4ED8 !important;
+        }
+    }
+}
+
+// Detail Laporan Admin (PDF Hal. 14–15 — Grid 1.35fr 1fr, gap 24px)
+.mx-name-dvLaporan {
+    .mx-name-innerGrid {
+        padding: 0;
+
+        & > .row:first-child {
+            @media (min-width: $screen-md) {
+                display: grid;
+                grid-template-columns: 1.35fr 1fr;
+                gap: 24px;
+                margin: 0 0 20px;
+                align-items: start;
+
+                & > [class*="col-"] {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    padding: 0;
+                }
+            }
+        }
+    }
+
+    .mx-name-cardDetail.card-urban {
+        padding: 26px 28px;
+        margin-bottom: 0;
+
+        .mx-name-judulDetail {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .mx-name-txtTiket {
+            font-size: 13px;
+            font-weight: 600;
+            color: $ur-text-muted;
+            margin: 0 0 12px;
+        }
+
+        .mx-name-txtJudul {
+            font-size: 18px;
+            font-weight: 700;
+            color: $ur-text-primary;
+            margin: 0 0 10px;
+        }
+
+        .mx-name-txtStatus { margin-bottom: 16px; }
+
+        .mx-name-txtKategori,
+        .mx-name-txtPrioritas,
+        .mx-name-txtWilayah,
+        .mx-name-txtAlamat {
+            font-size: 13px;
+            color: $ur-text-body;
+            margin: 0 0 6px;
+            line-height: 1.5;
+        }
+
+        .mx-name-txtDeskripsi {
+            background: $ur-surface-soft;
+            border: 1px solid $ur-border-card;
+            border-radius: $ur-radius-item;
+            padding: 14px 16px;
+            margin: 14px 0 20px;
+            font-size: 14px;
+            color: $ur-text-body;
+            line-height: 1.55;
+        }
+
+        .mx-name-judulFoto {
+            font-size: 15px;
+            font-weight: 700;
+            color: $ur-text-primary;
+            margin: 0 0 12px;
+        }
+
+        .mx-name-lstFoto > ul > li { margin-bottom: 12px; }
+    }
+
+    .mx-name-cardRiwayat.card-urban {
+        padding: 26px 28px;
+        margin-bottom: 0;
+
+        .mx-name-judulRiwayat {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 16px;
+        }
+
+        .mx-name-lstRiwayat {
+            margin-bottom: 18px;
+            & > ul > li { margin-bottom: 10px; }
+        }
+
+        .mx-name-itemRiwayat.note-urban {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 14px;
+            background: $ur-surface-soft;
+            border: 1px solid $ur-border-card;
+            border-radius: $ur-radius-item;
+
+            .item-title {
+                font-size: 13px;
+                font-weight: 700;
+                color: $ur-text-primary;
+            }
+
+            .item-sub {
+                font-size: 12px;
+                color: $ur-text-muted;
+            }
+        }
+
+        .mx-name-inpCatatan {
+            margin-top: 8px;
+            margin-bottom: 0;
+            textarea { min-height: 104px; }
+        }
+    }
+
+    .mx-name-barisTombol {
+        background: $ur-surface;
+        border: 1px solid $ur-border-card;
+        border-radius: $ur-radius-card;
+        box-shadow: $ur-shadow-card;
+        padding: 16px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+
+        .btn {
+            min-width: 136px;
+            height: 42px;
+            font-weight: 700;
+        }
+
+        .mx-name-btnSelesai {
+            background-color: $ur-status-selesai;
+            border-color: $ur-status-selesai;
+            color: #FFFFFF;
+
+            &:hover {
+                background-color: $btn-success-bg-hover;
+                border-color: $btn-success-bg-hover;
+            }
+        }
+
+        .mx-name-btnTolak {
+            margin-left: auto;
+
+            @media (max-width: $screen-sm) {
+                margin-left: 0;
+            }
+        }
+    }
+}
+
+// Statistik Admin (PDF Hal. 16 — 4 KPI biru #2563EB, 3 grafik sejajar, tabel RekapWilayah)
+.mx-name-dvKpi {
+    .mx-name-kpiGrid {
+        padding: 0;
+
+        & > .row {
+            margin-left: -10px;
+            margin-right: -10px;
+
+            & > [class*="col-"] {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+    }
+
+    // Sesuai PDF Hal. 16: seluruh 4 angka KPI Statistik tampil biru besar #2563EB
+    .card-kpi .kpi-value,
+    .card-kpi > .mx-text:nth-child(2) {
+        color: $ur-kpi-blue;
+    }
+}
+
+// Dukungan grid 3 kartu grafik sejajar pada halaman Statistik jika ada 3 kolom
+.mx-layoutgrid:has(.mx-name-dvKpi) > .row:has(> [class*="col-"]:nth-child(3)) {
+    @media (min-width: $screen-md) {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin: 0 0 20px;
+        align-items: stretch;
+
+        & > [class*="col-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+    }
+}
+
+.mx-name-kartuGrafik.card-urban,
+.mx-name-kartuRekap.card-urban {
+    padding: 24px 26px;
+    border-radius: $ur-radius-card;
+
+    .mx-name-judulGrafik,
+    .mx-name-judulRekap {
+        font-size: 17px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        margin: 0 0 16px;
+    }
+}
+
+.mx-name-grafikWilayah { min-height: 280px; }
+
+// Ekspor Data & Tren (PDF Hal. 17 — Header rata kiri + Grid 1.45fr 1fr, gap 24px)
+.mx-layoutgrid:has(.mx-name-dgEkspor),
+.mx-layoutgrid:has(.mx-name-btnEksporCsv) {
+    & > .row:first-child {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        text-align: left;
+        margin-bottom: 20px;
+
+        & > [class*="col-"] {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            text-align: left;
+        }
+
+        .mx-name-judulHalaman,
+        .page-title-urban {
+            text-align: left !important;
+            margin-bottom: 4px;
+        }
+
+        .text-sub-urban {
+            text-align: left !important;
+            margin: 0;
+        }
+    }
+
+    & > .row:nth-child(2):has(> [class*="col-"]:nth-child(2)) {
+        @media (min-width: $screen-md) {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 24px;
+            margin: 0;
+            align-items: start;
+
+            & > [class*="col-"] {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+            }
+        }
+    }
+}
+
+.ekspor-header-urban {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    margin-bottom: 20px;
+
+    .page-title-urban {
+        text-align: left !important;
+        margin: 0;
+    }
+
+    .text-sub-urban {
+        text-align: left !important;
+        margin: 0;
+        font-size: 14px;
+        color: $ur-text-muted;
+    }
+}
+
+.mx-name-barEkspor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+
+    .btn {
+        min-width: 136px;
+        height: 42px;
+        padding: 0 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .mx-name-btnEksporCsv {
+        background: #1D4ED8 !important;
+        border-color: #1D4ED8 !important;
+        color: #FFFFFF !important;
+
+        &:hover,
+        &:focus {
+            background: #1E40AF !important;
+            border-color: #1E40AF !important;
+        }
+    }
+
+    .mx-name-btnEksporExcel,
+    .mx-name-btnEksporPdf {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #1D4ED8 !important;
+
+        &:hover,
+        &:focus {
+            background: #EFF6FF !important;
+            border-color: #1D4ED8 !important;
+            color: #1D4ED8 !important;
+        }
+    }
+}
+
+.mx-name-btnEksporCsv {
+    min-width: 140px;
+    height: 42px;
+    font-weight: 600;
+}
+
+.mx-name-kartuPratinjau.card-urban {
+    padding: 24px 26px;
+    border-radius: $ur-radius-card;
+    min-width: 0;
+    width: 100%;
+
+    .mx-name-subPratinjau {
+        font-size: 14px;
+        font-weight: 600;
+        color: $ur-text-primary;
+        text-align: left;
+        margin: 0 0 16px;
+    }
+
+    .mx-name-dgEkspor {
+        width: 100%;
+        max-width: 100%;
+
+        .widget-datagrid-content {
+            overflow-x: auto !important;
+            padding-bottom: 8px;
+        }
+
+        .widget-datagrid-grid {
+            .th:nth-child(1),
+            .tr .td:nth-child(1) {
+                min-width: 96px;
+                white-space: nowrap;
+            }
+
+            .th:nth-child(2),
+            .tr .td:nth-child(2) {
+                min-width: 210px;
+            }
+
+            .tr .td:nth-child(2) {
+                color: $ur-text-primary;
+                font-weight: 700;
+
+                > .td-text {
+                    white-space: normal;
+                    line-height: 1.4;
+                }
+            }
+
+            .th:nth-child(3),
+            .tr .td:nth-child(3) {
+                min-width: 120px;
+                white-space: nowrap;
+            }
+
+            .th:nth-child(4),
+            .tr .td:nth-child(4) {
+                min-width: 128px;
+                white-space: nowrap;
+            }
+
+            .th:nth-child(5),
+            .tr .td:nth-child(5) {
+                min-width: 152px;
+                white-space: nowrap;
+            }
+
+            .th:nth-child(6),
+            .tr .td:nth-child(6) {
+                min-width: 138px;
+                white-space: nowrap;
+            }
+
+            .th:nth-child(7),
+            .tr .td:nth-child(7) {
+                min-width: 120px;
+                white-space: nowrap;
+            }
+        }
+    }
+}
+
+.mx-name-kartuTren.card-urban {
+    padding: 24px 26px;
+    border-radius: $ur-radius-card;
+    min-width: 0;
+    width: 100%;
+
+    .mx-name-judulTren {
+        font-size: 16px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        margin: 0 0 16px;
+    }
+}
+
+// =============================================================================
+// 6. CLASS REUSABLE SIAP PAKAI DI MENDIX STUDIO PRO (WIREFRAME UNTITLED_2.PDF)
+//    Tambahkan pada properti "Class" widget/container di Studio Pro tanpa
+//    bentrok dengan Atlas UI.
+// =============================================================================
+
+// ---- Header Halaman + Filter Kanan (Statistik hlm. 16: Judul kiri, Periode kanan)
+.page-header-urban {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    .page-title-urban {
+        margin-bottom: 0;
+    }
+
+    .form-group {
+        margin-bottom: 0;
+        min-width: 180px;
+    }
+}
+
+// ---- Bar Filter Horizontal 1 Baris (Dashboard 5 filter hlm. 13 & Ekspor 4 filter hlm. 17)
+.filter-bar-urban,
+.filter-bar-5,
+.filter-bar-4 {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 20px;
+    align-items: end;
+
+    .form-group {
+        margin-bottom: 0 !important;
+        flex-direction: column !important;
+        gap: 4px;
+    }
+
+    .form-control,
+    .widget-combobox .widget-combobox-input-container {
+        min-height: 42px;
+        height: 42px;
+        background: $ur-surface;
+        border: 1px solid $ur-input-border;
+        border-radius: $ur-radius-control;
+    }
+}
+
+.filter-bar-urban {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.filter-bar-5 {
+    grid-template-columns: 1.35fr repeat(4, 1fr);
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $screen-xs) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.filter-bar-4 {
+    grid-template-columns: repeat(4, 1fr);
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $screen-xs) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ---- Grid 2 Kolom Reusable (Buat/Edit Laporan, Transparansi, LaporanSaya, Detail, Ekspor)
+.form-grid-2col {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.transparansi-grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.laporan-saya-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 20px;
+    align-items: start;
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-grid-urban {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    align-items: start;
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ---- Kartu Aksi Petugas (DetailLaporan hlm. 14) -----------------------------
+.panel-aksi-petugas {
+    background-color: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    box-shadow: $ur-shadow-card;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .aksi-top-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+
+        .btn {
+            width: 100%;
+            height: 42px;
+            font-weight: 700;
+        }
+    }
+
+    .btn-verifikasi {
+        background-color: $ur-status-selesai !important;
+        border-color: $ur-status-selesai !important;
+        color: #FFFFFF !important;
+
+        &:hover,
+        &:focus {
+            background-color: $btn-success-bg-hover !important;
+            border-color: $btn-success-bg-hover !important;
+        }
+    }
+
+    .btn-tolak {
+        background-color: $ur-status-ditolak !important;
+        border-color: $ur-status-ditolak !important;
+        color: #FFFFFF !important;
+
+        &:hover,
+        &:focus {
+            background-color: $btn-danger-bg-hover !important;
+            border-color: $btn-danger-bg-hover !important;
+        }
+    }
+
+    .aksi-divider-urban {
+        border: 0;
+        border-top: 1px solid $ur-border-card;
+        margin: 6px 0;
+    }
+
+    .btn-duplikat {
+        width: 100%;
+        height: 42px;
+        background-color: $ur-surface;
+        border: 1px solid $ur-btn-outline-border;
+        color: $ur-primary;
+        font-weight: 600;
+
+        &:hover {
+            background-color: $ur-blue-50;
+            border-color: $ur-primary;
+        }
+    }
+}
+
+// ---- Modal Gabung / Tolak Duplikat (PDF hlm. 15) ----------------------------
+.modal-duplikat-urban {
+    padding: 4px 0;
+
+    .duplikat-list-urban {
+        background: $ur-surface-soft;
+        border: 1px solid $ur-border-card;
+        border-radius: $ur-radius-item;
+        padding: 12px 16px;
+        margin: 12px 0 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        color: $ur-text-primary;
+    }
+
+    .mx-radiobuttons {
+        margin-bottom: 16px;
+
+        .radio {
+            margin: 8px 0;
+            font-size: 14px;
+            color: $ur-text-primary;
+        }
+    }
+
+    .duplikat-actions-urban {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+
+        .btn {
+            width: 100%;
+            height: 42px;
+            font-weight: 700;
+        }
+    }
+}
+
+// ---- Statistik: 4 KPI Sejajar + 3 Grafik Sejajar (PDF hlm. 16) --------------
+.kpi-row-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+
+    .card-kpi {
+        margin-bottom: 0;
+
+        .kpi-value,
+        > .mx-text:nth-child(2) {
+            color: $ur-kpi-blue;
+        }
+    }
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $screen-xs) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: stretch;
+
+    .card-urban {
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.table-wilayah-urban {
+    background-color: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    box-shadow: $ur-shadow-card;
+    padding: 24px 26px;
+}
+
+// ---- Ekspor Data & Tren (PDF hlm. 17: Preview kiri + Grafik tren kanan + 3 tombol)
+.ekspor-grid-urban {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 20px;
+
+    .card-urban {
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    @media (max-width: $screen-md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ekspor-actions-urban {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+
+    .btn {
+        min-width: 136px;
+        height: 42px;
+        font-weight: 700;
+    }
+}
+
+// ---- Tabel Modern 8 Kolom Dashboard & Preview Ekspor (PDF hlm. 13 & 17) -----
+.table-laporan-urban,
+.table-preview-urban {
+    .widget-datagrid-content {
+        overflow-x: auto !important;
+        padding-bottom: 8px;
+    }
+
+    .widget-datagrid-grid.table {
+        min-width: max-content !important;
+        width: 100%;
+        table-layout: auto;
+    }
+
+    .widget-datagrid-grid .th,
+    .widget-datagrid-grid .th .column-header span {
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        min-width: max-content !important;
+    }
+
+    .widget-datagrid-grid .tr .td:nth-child(1) {
+        min-width: 90px;
+        color: $ur-text-muted;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .widget-datagrid-grid .tr .td:nth-child(2) {
+        min-width: 210px;
+        color: $ur-text-primary;
+        font-weight: 700;
+    }
+
+    .widget-datagrid-grid .tr .td:nth-child(5) {
+        color: $ur-text-primary;
+        font-weight: 600;
+    }
+
+    .widget-datagrid-grid .td:last-child {
+        min-width: 112px;
+        padding-right: 22px;
+    }
+}
+
+.btn-lihat-urban {
+    padding: 6px 14px !important;
+    min-width: 72px;
+    min-height: 34px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+    background: #FFFFFF !important;
+    color: #1D4ED8 !important;
+    font-size: 13px;
+    font-weight: 500 !important;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus {
+        background: #EFF6FF !important;
+        border-color: #1D4ED8 !important;
+        color: #1D4ED8 !important;
+    }
+}
+
+// ---- Pop-up Detail Pin Melayang di Tengah Peta (PDF hlm. 4) -----------------
+.map-popup-card {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: 320px;
+    max-width: 320px;
+    height: auto !important;
+    min-height: 0 !important;
+    background: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    padding: 16px;
+    z-index: 520;
+
+    .foto-placeholder-urban {
+        min-height: 112px;
+        height: 112px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+    }
+
+    .map-popup-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 6px 0;
+    }
+
+    .map-popup-desc {
+        font-size: 13px;
+        color: $ur-text-body;
+        line-height: 1.45;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .btn-primary {
+        width: 100%;
+        margin-top: 12px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: #1D4ED8;
+        border-color: #1D4ED8;
+        color: #FFFFFF;
+        font-weight: 600;
+
+        &:hover,
+        &:focus {
+            background: #1E40AF;
+            border-color: #1E40AF;
+        }
+    }
+}

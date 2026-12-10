@@ -1,3 +1,1320 @@
+// =============================================================================
+// Urban Report - theme/web/main.scss
+// Override level-aplikasi untuk Mendix 11.17 / Atlas Core agar identik 100%
+// dengan 18 halaman desain pada Untitled.pdf & gambar PNG referensi.
+// =============================================================================
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import "custom-variables";
-@import "theme-dark";
-@import "theme-neutral";
+@import "custom";
+
+// ---- 1. Sinkronisasi CSS Custom Properties Atlas 11.17 ----------------------
+:root {
+    --font-family-base: #{$font-family-base};
+    --font-size-default: #{$font-size-default};
+    --bg-color: #{$ur-canvas-bg};
+    --bg-color-secondary: #{$ur-surface};
+    --border-color-default: #{$ur-border-card};
+
+    --brand-primary: #{$ur-primary};
+    --brand-primary-hover: #{$ur-primary-hover};
+    --brand-success: #{$brand-success};
+    --brand-warning: #{$brand-warning};
+    --brand-danger: #{$brand-danger};
+
+    --font-color-default: #{$ur-text-body};
+    --font-color-header: #{$ur-text-primary};
+    --font-color-detail: #{$ur-text-muted};
+    --link-color: #{$ur-primary};
+    --link-hover-color: #{$ur-primary-hover};
+
+    // Bar roles: topbar putih bersih + teks gelap
+    --bar-primary-bg: #{$ur-surface};
+    --bar-primary-bg-hover: #{$ur-canvas-bg};
+    --bar-primary-bg-active: #{$ur-blue-50};
+    --bar-primary-color: #{$ur-text-body};
+    --bar-primary-color-hover: #{$ur-text-primary};
+    --bar-primary-color-active: #{$ur-primary};
+    --bar-primary-title-color: #{$ur-primary};
+    --bar-primary-border-color: #{$ur-border-card};
+    --bar-primary-edge: 1px solid #{$ur-border-card};
+
+    --topbar-bg: #{$ur-surface};
+    --topbar-color: #{$ur-text-body};
+    --topbar-minimalheight: #{$ur-topbar-height};
+    --topbar-border-color: #{$ur-border-card};
+    --navbar-brand-name: #{$ur-primary};
+
+    --navigation-bg: transparent;
+    --navigation-bg-hover: #{$ur-canvas-bg};
+    --navigation-bg-active: #{$ur-blue-50};
+    --navigation-color: #{$ur-text-body};
+    --navigation-color-hover: #{$ur-text-primary};
+    --navigation-color-active: #{$ur-primary};
+    --navigation-border-radius: #{$ur-radius-control};
+
+    --form-label-color: #{$ur-text-label};
+    --form-label-weight: 600;
+    --form-input-border-radius: #{$ur-radius-control};
+    --form-input-border-color: #{$ur-input-border};
+    --form-input-border-focus-color: #{$ur-primary};
+    --form-input-bg: #{$ur-surface};
+    --form-input-bg-hover: #{$ur-surface};
+    --form-input-bg-disabled: #{$ur-surface-muted};
+    --form-input-color: #{$ur-text-primary};
+    --form-input-placeholder-color: #{$form-input-placeholder-color};
+
+    --btn-border-radius: #{$ur-radius-control};
+    --btn-default-bg: #{$ur-surface};
+    --btn-default-color: #{$ur-primary};
+    --btn-default-border-color: #{$ur-btn-outline-border};
+    --btn-default-bg-hover: #{$ur-blue-50};
+    --btn-primary-bg: #{$ur-primary};
+    --btn-primary-border-color: #{$ur-primary};
+    --btn-primary-bg-hover: #{$ur-primary-hover};
+    --btn-danger-bg: #{$brand-danger};
+    --btn-danger-border-color: #{$brand-danger};
+    --btn-danger-bg-hover: #{$btn-danger-bg-hover};
+
+    --grid-border-color: #{$ur-border-card};
+    --grid-bg-header: #{$ur-surface-soft};
+    --grid-bg-hover: #{$ur-surface-soft};
+    --grid-bg-selected: #{$ur-blue-50};
+    --dataview-controls-bg: transparent;
+    --dataview-controls-border-color: transparent;
+}
+
+// ---- 2. Base & Tipografi Global ---------------------------------------------
+html,
+body {
+    background-color: $ur-canvas-bg;
+    font-family: $font-family-base;
+    font-size: $font-size-default;
+    color: $ur-text-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.mx-scrollcontainer-wrapper {
+    background-color: $ur-canvas-bg;
+    font-family: $font-family-base;
+    color: $ur-text-body;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: $font-family-base;
+    color: $ur-text-primary;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+a {
+    color: $ur-primary;
+    &:hover,
+    &:focus {
+        color: $ur-primary-hover;
+    }
+}
+
+// ---- 3. Sembunyikan Total Widget Bawaan Mendix Yang Mengganggu --------------
+.layout-atlas .region-topbar .topbar-right,
+.mx-language-selector,
+.language-selector,
+.widget-language-selector {
+    display: none !important;
+}
+
+.mx-demouserswitcher,
+.mx-demouserswitcher-toggle,
+.mx-demouserswitcher-content,
+.mx-profile-switcher,
+.demo-user-switcher,
+.profile-switcher {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+// ---- 4. Topbar Global (Atlas_TopBar, tinggi 64px, putih bersih) -------------
+.layout-atlas.layout-atlas-responsive-topbar .region-topbar,
+.layout-atlas .region-topbar {
+    background: $ur-surface;
+    border-bottom: 1px solid $ur-border-card;
+    min-height: $ur-topbar-height;
+    height: auto !important;
+    box-shadow: none;
+    padding: 0 !important;
+    overflow: visible !important;
+    z-index: 600;
+
+    .mx-scrollcontainer-wrapper {
+        background: transparent;
+        overflow: visible !important;
+    }
+
+    // Flex 2-sisi: brand biru kiri, menu navigasi kanan tanpa clipping/potongan teks
+    .topbar-wrapper,
+    .topbar-content {
+        display: flex !important;
+        grid-template-columns: none !important;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: $ur-topbar-height;
+        height: auto;
+        padding: 8px 24px;
+        gap: 16px;
+        overflow: visible !important;
+
+        @media (max-width: $screen-sm) {
+            padding: 8px 16px;
+        }
+    }
+
+    .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 0 0 auto;
+        min-width: max-content;
+    }
+
+    @media (min-width: $screen-sm) {
+        .toggle-btn {
+            display: none !important;
+        }
+    }
+
+    .toggle-btn {
+        color: $ur-text-primary;
+        background: transparent;
+        border: 0;
+        padding: 6px;
+        border-radius: $ur-radius-control;
+
+        &:hover {
+            background: $ur-canvas-bg;
+        }
+    }
+
+    // Brand Urban Report (#2563EB) di kiri
+    .navbar-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        height: auto;
+        flex-shrink: 0;
+
+        .mx-dataview,
+        .mx-dataview-content {
+            display: flex;
+            align-items: center;
+            overflow: visible !important;
+        }
+
+        .sidebar-brand-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            img {
+                height: 28px;
+                width: auto;
+                max-width: 36px;
+                margin: 0;
+                border-radius: 6px;
+                object-fit: contain;
+            }
+        }
+
+        .sidebar-brand-name,
+        .sidebar-brand-name .mx-text,
+        h1, h2, h3, h4, a {
+            margin: 0 !important;
+            padding: 0 !important;
+            color: $ur-primary !important;
+            font-size: 18px !important;
+            font-weight: 700 !important;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            overflow: visible !important;
+            text-overflow: clip !important;
+        }
+    }
+
+    .topbar-middle {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: visible !important;
+    }
+
+    .mx-navbar {
+        background: transparent !important;
+        border: 0;
+        margin: 0;
+        padding: 0;
+        width: auto;
+        max-width: 100%;
+        overflow: visible !important;
+
+        ul.nav {
+            display: flex !important;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            overflow: visible !important;
+
+            & > li.mx-navbar-item {
+                margin: 0;
+                float: none !important;
+                flex: 0 0 auto;
+                overflow: visible !important;
+
+                & > a {
+                    display: inline-flex !important;
+                    align-items: center;
+                    gap: 6px;
+                    margin: 0 !important;
+                    padding: 7px 13px !important;
+                    border: 1px solid transparent;
+                    border-radius: $ur-radius-control;
+                    background: transparent;
+                    color: $ur-text-body;
+                    font-size: 14px;
+                    font-weight: 500;
+                    line-height: 1.35;
+                    white-space: nowrap;
+                    overflow: visible !important;
+                    text-overflow: clip !important;
+                    max-width: none !important;
+                    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+                    .glyphicon,
+                    .mx-icon-lined,
+                    .mx-icon-filled {
+                        font-size: 15px;
+                        margin-right: 2px;
+                        flex-shrink: 0;
+                    }
+
+                    &:hover,
+                    &:focus {
+                        background-color: $ur-canvas-bg;
+                        color: $ur-text-primary;
+                        text-decoration: none;
+                    }
+                }
+
+                // Menu aktif: latar #EFF6FF + border #BFDBFE + teks #2563EB
+                &.active > a,
+                &.active > a:hover,
+                &.active > a:focus,
+                & > a.active,
+                & > a.active:hover,
+                & > a.active:focus {
+                    background-color: $ur-blue-50 !important;
+                    border-color: $ur-blue-border-soft !important;
+                    color: $ur-primary !important;
+                    font-weight: 600 !important;
+                }
+
+                // Tombol "Masuk" (outline biru) di pojok kanan atas
+                & > a[title="Masuk"] {
+                    margin-left: 6px !important;
+                    padding: 7px 15px !important;
+                    background-color: $ur-surface !important;
+                    border: 1px solid $ur-blue-border !important;
+                    color: $ur-primary !important;
+                    font-weight: 600 !important;
+
+                    &:hover,
+                    &:focus {
+                        background-color: $ur-blue-50 !important;
+                        border-color: $ur-primary !important;
+                    }
+                }
+
+                // Tombol "Daftar" (biru solid #2563EB) di pojok kanan atas
+                & > a[title="Daftar"] {
+                    padding: 7px 15px !important;
+                    background-color: $ur-primary !important;
+                    border: 1px solid $ur-primary !important;
+                    color: #FFFFFF !important;
+                    font-weight: 600 !important;
+
+                    &:hover,
+                    &:focus {
+                        background-color: $ur-primary-hover !important;
+                        border-color: $ur-primary-hover !important;
+                        color: #FFFFFF !important;
+                    }
+                }
+
+                // Tombol Logout cepat di header Admin (title="Keluar" / "Logout" atau class .btn-logout)
+                & > a[title="Keluar"],
+                & > a[title="Logout"],
+                &.btn-logout > a,
+                & > a.btn-logout {
+                    margin-left: 6px !important;
+                    padding: 7px 15px !important;
+                    background-color: #DC2626 !important;
+                    border: 1px solid #DC2626 !important;
+                    border-radius: 8px !important;
+                    color: #FFFFFF !important;
+                    font-weight: 600 !important;
+
+                    &:hover,
+                    &:focus {
+                        background-color: #B91C1C !important;
+                        border-color: #B91C1C !important;
+                        color: #FFFFFF !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---- 5. Sidebar (Drawer Mobile & Fallback) ----------------------------------
+.layout-atlas .region-sidebar {
+    background: $ur-surface;
+    border-right: 1px solid $ur-border-card;
+    box-shadow: $navsidebar-shadow;
+
+    .mx-scrollcontainer-wrapper {
+        background: $ur-surface;
+    }
+
+    .mx-navigationtree .navbar-inner > ul > li {
+        margin: 3px 12px;
+
+        & > a {
+            padding: 10px 14px;
+            border-radius: $ur-radius-control;
+            border: 1px solid transparent;
+            color: $ur-text-body;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.15s ease, color 0.15s ease;
+
+            .glyphicon,
+            .mx-icon-lined,
+            .mx-icon-filled {
+                margin-right: 10px;
+                color: $ur-text-muted;
+                font-size: 17px;
+            }
+
+            &:hover,
+            &:focus {
+                background-color: $ur-canvas-bg;
+                color: $ur-text-primary;
+                text-decoration: none;
+            }
+        }
+
+        &.active > a,
+        & > a.active {
+            background-color: $ur-blue-50;
+            border-color: $ur-blue-border-soft;
+            color: $ur-primary;
+            font-weight: 600;
+
+            .glyphicon,
+            .mx-icon-lined,
+            .mx-icon-filled {
+                color: $ur-primary;
+            }
+        }
+    }
+}
+
+// ---- 6. Area Konten Utama ---------------------------------------------------
+.layout-atlas .region-content {
+    background-color: $ur-canvas-bg;
+
+    & > .mx-scrollcontainer-wrapper {
+        background-color: $ur-canvas-bg;
+    }
+
+    .mx-layoutgrid.mx-name-mainGrid {
+        max-width: $ur-container-max-width;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        padding: $ur-page-pad-y $ur-page-pad-x 48px;
+
+        @media (max-width: $screen-sm) {
+            padding: 20px 16px 36px;
+        }
+    }
+
+    // Halaman Peta full-bleed tanpa padding luar
+    .mx-layoutgrid.mx-name-mainGrid:has(.map-full) {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+
+        & > .row {
+            margin: 0 !important;
+
+            & > [class*="col-"] {
+                padding: 0 !important;
+            }
+        }
+    }
+}
+
+// ---- 7. Sistem Tombol -------------------------------------------------------
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: $font-family-base;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    border-radius: $ur-radius-control;
+    padding: 9px 18px;
+    min-height: 40px;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+}
+
+.btn.btn-lg {
+    min-height: 44px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.btn.btn-sm {
+    min-height: 34px;
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.btn.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: $ur-primary;
+    border-color: $ur-primary;
+    color: #FFFFFF;
+
+    &:hover,
+    &:focus {
+        background-color: $ur-primary-hover;
+        border-color: $ur-primary-hover;
+        color: #FFFFFF;
+    }
+
+    &:active {
+        background-color: $ur-primary-active;
+        border-color: $ur-primary-active;
+    }
+}
+
+.btn-default {
+    background-color: $ur-surface;
+    border-color: $ur-btn-outline-border;
+    color: $ur-primary;
+
+    &:hover,
+    &:focus {
+        background-color: $ur-blue-50;
+        border-color: $ur-primary;
+        color: $ur-primary;
+    }
+}
+
+.btn-danger {
+    background-color: $brand-danger;
+    border-color: $brand-danger;
+    color: #FFFFFF;
+
+    &:hover,
+    &:focus {
+        background-color: $btn-danger-bg-hover;
+        border-color: $btn-danger-bg-hover;
+        color: #FFFFFF;
+    }
+}
+
+.btn-success {
+    background-color: $brand-success;
+    border-color: $brand-success;
+    color: #FFFFFF;
+
+    &:hover,
+    &:focus {
+        background-color: $btn-success-bg-hover;
+        border-color: $btn-success-bg-hover;
+        color: #FFFFFF;
+    }
+}
+
+.btn-outline-danger {
+    background-color: $ur-surface;
+    border: 1px solid $ur-danger-border;
+    color: $brand-danger;
+
+    &:hover,
+    &:focus {
+        background-color: $ur-danger-bg;
+        border-color: $brand-danger;
+        color: $brand-danger;
+    }
+}
+
+// Tombol Logout merah (.btn-logout — Profil hlm. 8 & header Admin)
+.btn-logout,
+.btn.btn-logout {
+    background-color: #DC2626 !important;
+    border: 1px solid #DC2626 !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    padding: 9px 18px;
+    min-height: 40px;
+
+    &:hover,
+    &:focus {
+        background-color: #B91C1C !important;
+        border-color: #B91C1C !important;
+        color: #FFFFFF !important;
+    }
+}
+
+// ---- 8. Form Vertikal, Input 44px (radius 8px), & Combobox ------------------
+.form-control,
+.mx-textbox input.form-control,
+.mx-textarea textarea.form-control,
+select.form-control {
+    font-family: $font-family-base;
+    font-size: 14px;
+    color: $ur-text-primary;
+    background-color: $ur-surface;
+    border: 1px solid $ur-input-border;
+    border-radius: $ur-radius-control;
+    padding: 10px 14px;
+    min-height: 44px;
+    height: 44px;
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
+    &::placeholder {
+        color: $form-input-placeholder-color;
+    }
+
+    &:hover:not(:focus):not([disabled]):not([readonly]) {
+        border-color: #94A3B8;
+        background-color: $ur-surface;
+    }
+
+    &:focus {
+        border-color: $ur-primary;
+        background-color: $ur-surface;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        outline: none;
+    }
+}
+
+textarea.form-control,
+.mx-textarea textarea.form-control {
+    height: auto;
+    min-height: 104px;
+    padding: 11px 14px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.form-control[disabled],
+.form-control[readonly],
+.mx-textbox .form-control-static {
+    background-color: $ur-surface-muted;
+    color: $ur-text-muted;
+    border-color: $ur-border-card;
+}
+
+.mx-textbox.form-group > div > .form-control-static,
+.mx-textbox.form-group > .form-control-static {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-control;
+    background-color: $ur-surface-muted;
+    color: $ur-text-muted;
+}
+
+.widget-combobox {
+    width: 100%;
+
+    .widget-combobox-input-container {
+        min-height: 44px;
+        padding: 4px 12px;
+        border: 1px solid $ur-input-border;
+        border-radius: $ur-radius-control;
+        background-color: $ur-surface;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            border-color: #94A3B8;
+        }
+
+        &:focus-within {
+            border-color: $ur-primary;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        input.widget-combobox-input {
+            font-family: $font-family-base;
+            font-size: 14px;
+            color: $ur-text-primary;
+            min-height: 32px;
+            padding: 0;
+            border: 0;
+            box-shadow: none;
+
+            &::placeholder {
+                color: $form-input-placeholder-color;
+            }
+        }
+    }
+
+    .widget-combobox-menu {
+        border: 1px solid $ur-border-card;
+        border-radius: $ur-radius-control;
+        box-shadow: $ur-shadow-floating;
+        overflow: hidden;
+
+        .widget-combobox-item {
+            font-size: 14px;
+            padding: 9px 14px;
+
+            &.widget-combobox-item-selected {
+                background-color: $ur-blue-50;
+                color: $ur-primary;
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+// Validasi error bersih (border merah + teks merah inline)
+.has-error {
+    .form-control,
+    .widget-combobox .widget-combobox-input-container {
+        border-color: $brand-danger !important;
+
+        &:focus,
+        &:focus-within {
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+        }
+    }
+
+    .mx-validation-message,
+    .help-block {
+        background: transparent !important;
+        border: 0 !important;
+        padding: 0 !important;
+        margin-top: 6px !important;
+        color: $brand-danger !important;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+}
+
+.mx-validation-message {
+    color: $brand-danger;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+.control-label,
+.form-group > label {
+    font-family: $font-family-base;
+    font-size: 13px;
+    font-weight: 600;
+    color: $ur-text-label;
+}
+
+// Konversi form horizontal bawaan Mendix -> form vertikal rapi
+.card-urban,
+.modal-body,
+.mx-window-body {
+    .form-horizontal .form-group,
+    .page-form-horizontal .form-group,
+    .mx-dataview .form-group:not(.label-after),
+    .form-group:not(.label-after) {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        margin-bottom: 16px;
+        gap: 6px;
+
+        & > label.control-label,
+        & > .control-label {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 auto !important;
+            float: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            text-align: left !important;
+            font-size: 13px;
+            font-weight: 600;
+            color: $ur-text-label;
+            line-height: 1.4;
+        }
+
+        & > div[class*="col-"],
+        & > .mx-compound-control {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 1 1 auto !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        .form-control {
+            width: 100%;
+            align-self: stretch !important;
+        }
+    }
+
+    .mx-dataview-controls {
+        padding: 18px 0 0;
+        margin-top: 4px;
+        border-top: 0;
+        background-color: transparent;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+}
+
+// ---- 9. Reset ListView Bawaan Atlas -----------------------------------------
+.card-urban .mx-listview,
+.panel-floating-urban .mx-listview,
+.mx-listview.timeline-urban,
+.mx-name-lstLaporanSaya.mx-listview {
+    & > ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        & > li {
+            padding: 0;
+            margin: 0 0 10px;
+            border: 0 !important;
+            background: transparent !important;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            &:hover,
+            &:focus,
+            &.selected {
+                background: transparent !important;
+            }
+        }
+    }
+
+    .mx-listview-empty {
+        padding: 24px 16px;
+        text-align: center;
+        color: $ur-text-muted;
+        font-size: 14px;
+    }
+}
+
+// ---- 10. Grafik Mendix / Plotly (.widget-charts - PDF Hal. 6, 16, 17) -------
+.widget-charts {
+    width: 100%;
+    min-height: 280px;
+    font-family: $font-family-base;
+
+    .js-plotly-plot,
+    .plot-container,
+    .svg-container {
+        width: 100% !important;
+        font-family: $font-family-base !important;
+    }
+
+    // Label sumbu dan legenda grafik memakai font Inter warna slate
+    .xtick text,
+    .ytick text,
+    .legendtext {
+        font-family: $font-family-base !important;
+        fill: $ur-text-muted !important;
+        font-size: 12px !important;
+    }
+
+    // Garis kisi horizontal tipis & lembut
+    .gridlayer path {
+        stroke: #E2E8F0 !important;
+    }
+
+    // Sembunyikan modebar plotly yang mengganggu tampilan kartu bersih
+    .modebar-container {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    &:hover .modebar-container {
+        opacity: 0.7;
+    }
+}
+
+// ---- 11. Data Grid 2 (.widget-datagrid) & Data Grid Klasik ------------------
+.widget-datagrid,
+.mx-datagrid {
+    background: $ur-surface;
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-card;
+    box-shadow: $ur-shadow-card;
+    overflow: hidden;
+    max-width: 100%;
+
+    .widget-datagrid-content {
+        overflow-x: auto !important;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-gutter: stable;
+    }
+
+    .table {
+        background: transparent;
+        margin-bottom: 0;
+        table-layout: auto;
+        width: 100%;
+    }
+
+    .widget-datagrid-grid.table {
+        min-width: max-content !important;
+        width: 100%;
+        table-layout: auto;
+    }
+
+    .widget-datagrid-grid .th,
+    .mx-datagrid-head-wrapper th,
+    .mx-datagrid-head-caption {
+        padding: 13px 16px;
+        background: $ur-surface-soft;
+        border-bottom: 1px solid $ur-border-card;
+        color: $ur-text-muted;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: left;
+        white-space: nowrap !important;
+        min-width: max-content !important;
+
+        .column-container {
+            min-width: max-content !important;
+        }
+
+        .column-header {
+            font-weight: 600;
+            color: $ur-text-muted;
+            white-space: nowrap !important;
+
+            span {
+                min-width: max-content !important;
+                white-space: nowrap !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+            }
+        }
+
+        .filter {
+            margin-top: 8px;
+
+            .form-control,
+            .dropdown-triggerer {
+                min-height: 36px;
+                height: 36px;
+                padding: 6px 12px;
+                font-size: 13px;
+                border-radius: $ur-radius-control;
+                border-color: $ur-input-border;
+                background: $ur-surface;
+            }
+        }
+    }
+
+    .widget-datagrid-grid .td,
+    .mx-datagrid-body-wrapper td {
+        padding: 14px 16px;
+        border-bottom: 1px solid $ur-border-subtle;
+        color: $ur-text-body;
+        font-size: 14px;
+        vertical-align: middle;
+        background: $ur-surface;
+        min-width: 104px;
+
+        > .td-text {
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: clip;
+        }
+
+        .badge-status,
+        .badge-prioritas,
+        .badge-prioritas-rendah,
+        .badge-prioritas-sedang,
+        .badge-prioritas-tinggi,
+        .badge-prioritas-darurat {
+            white-space: nowrap !important;
+        }
+    }
+
+    .col-judul,
+    .widget-datagrid-grid .td.col-judul {
+        color: $ur-text-primary;
+        font-weight: 700;
+        min-width: 210px;
+    }
+
+    .widget-datagrid-grid .tr:hover .td,
+    .mx-datagrid-body-wrapper tr:hover td {
+        background-color: $ur-surface-soft;
+    }
+
+    .widget-datagrid-grid .tr.tr-selected .td,
+    .mx-datagrid-body-wrapper tr.selected td {
+        background-color: $ur-blue-50;
+    }
+
+    .widget-datagrid-grid .tr:last-child .td,
+    .mx-datagrid-body-wrapper tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .widget-datagrid-footer,
+    .mx-datagrid-paging-bar {
+        padding: 12px 18px;
+        border-top: 1px solid $ur-border-card;
+        background: $ur-surface;
+    }
+
+    .td .btn {
+        padding: 6px 14px;
+        min-width: 72px;
+        min-height: 34px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #CBD5E1;
+        border-radius: 6px;
+        background: #FFFFFF;
+        color: #1D4ED8;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+        &:hover,
+        &:focus {
+            background: #EFF6FF;
+            border-color: #1D4ED8;
+            color: #1D4ED8;
+        }
+    }
+}
+
+.card-urban .widget-datagrid,
+.card-urban .mx-datagrid {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+
+    .widget-datagrid-grid .th {
+        background: $ur-surface-soft;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+}
+
+// ---- 12. Modal & Popup (PDF Hal. 12 Beri Penilaian & Hal. 15 Duplikat) ------
+.modal-dialog {
+    max-width: 440px;
+
+    .modal-content {
+        border: 1px solid $ur-border-card;
+        border-radius: $ur-radius-auth;
+        box-shadow: $ur-shadow-modal;
+        background: $ur-surface;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        border-bottom: 0;
+        padding: 24px 28px 8px;
+        background: $ur-surface;
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: $ur-text-primary;
+        }
+
+        .close {
+            opacity: 0.55;
+            font-size: 22px;
+            &:hover { opacity: 1; }
+        }
+    }
+
+    .modal-body {
+        padding: 12px 28px 24px;
+        background: $ur-surface;
+    }
+
+    .modal-footer {
+        border-top: 0;
+        padding: 0 28px 24px;
+        background: $ur-surface;
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+}
+
+.mx-window {
+    border: 1px solid $ur-border-card;
+    border-radius: $ur-radius-auth;
+    box-shadow: $ur-shadow-modal;
+    overflow: hidden;
+}
+
+.modal-backdrop.in,
+.mx-underlay {
+    background-color: rgba(15, 23, 42, 0.45);
+    opacity: 1;
+}
+
+// ---- 13. Alert Global -------------------------------------------------------
+.alert {
+    border-radius: $ur-radius-control;
+    font-size: 13px;
+    padding: 10px 14px;
+}
+
+// ---- 14. Halaman Login Standalone (login.html - PDF Hal. 1) -----------------
+.loginpage {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: $ur-canvas-bg;
+    padding: 24px;
+
+    .loginpage-right {
+        flex: 0 1 auto;
+        justify-content: center;
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .loginpage-formwrapper {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 32px;
+        background: $ur-surface;
+        border: 1px solid $ur-border-card;
+        border-radius: $ur-radius-auth;
+        box-shadow: $ur-shadow-card;
+    }
+
+    .login-brand {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .login-brand-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: $ur-blue-100;
+        color: $ur-primary;
+        margin-bottom: 12px;
+    }
+
+    #loginHeader {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        color: $ur-text-primary;
+        letter-spacing: -0.02em;
+    }
+
+    .login-tagline {
+        margin: 6px 0 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: $ur-text-body;
+    }
+
+    .login-sub {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: $ur-text-muted;
+    }
+
+    .loginpage-form {
+        .form-group {
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: $ur-text-label;
+        }
+
+        .inputwrapper {
+            position: relative;
+            width: 100%;
+
+            .form-control {
+                width: 100%;
+                height: 44px;
+                padding: 0 14px;
+                font-size: 14px;
+                border-radius: $ur-radius-control;
+            }
+
+            .glyphicon-user {
+                display: none;
+            }
+
+            #passwordToggle {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                left: auto;
+                right: 14px;
+                color: $ur-text-muted;
+                cursor: pointer;
+            }
+
+            #passwordInput {
+                padding-right: 42px;
+            }
+        }
+
+        .login-forgot {
+            text-align: right;
+            margin: -6px 0 18px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        #loginButton {
+            width: 100%;
+            height: 44px;
+            padding: 0 20px;
+            background: $ur-primary;
+            border-color: $ur-primary;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: $ur-radius-control;
+
+            &:hover {
+                background: $ur-primary-hover;
+                border-color: $ur-primary-hover;
+            }
+        }
+
+        .alert-danger {
+            margin-bottom: 14px;
+            background: $ur-danger-bg;
+            border: 1px solid $ur-danger-border;
+            color: $ur-danger-text;
+            font-size: 13px;
+            border-radius: $ur-radius-control;
+        }
+    }
+
+    .login-secondary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 44px;
+        margin-top: 12px;
+        text-align: center;
+        background: $ur-surface;
+        border: 1px solid $ur-btn-outline-border;
+        border-radius: $ur-radius-control;
+        color: $ur-primary;
+        font-weight: 700;
+        font-size: 14px;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+            background: $ur-blue-50;
+            border-color: $ur-primary;
+            text-decoration: none;
+        }
+    }
+
+    .login-admin {
+        display: block;
+        margin-top: 20px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: $ur-primary;
+
+        &:hover {
+            color: $ur-primary-hover;
+        }
+    }
+
+    a {
+        color: $ur-primary;
+    }
+}

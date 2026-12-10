@@ -1,0 +1,437 @@
+{
+    "DivContainer": [
+        {
+            "category": "Urban Report",
+            "name": "Komponen Urban Report",
+            "description": "Pilih gaya kartu, KPI, hero, list, timeline, peta, dsb. dari desain Figma.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Kartu (card-urban)",
+                    "class": "card-urban"
+                },
+                {
+                    "name": "Kartu ringkas",
+                    "class": "card-urban card-urban-compact"
+                },
+                {
+                    "name": "Kartu tanpa padding",
+                    "class": "card-urban card-urban-flush"
+                },
+                {
+                    "name": "Kartu KPI (biru)",
+                    "class": "card-kpi"
+                },
+                {
+                    "name": "Kartu KPI hijau",
+                    "class": "card-kpi kpi-success"
+                },
+                {
+                    "name": "Kartu KPI kuning",
+                    "class": "card-kpi kpi-warning"
+                },
+                {
+                    "name": "Kartu KPI merah",
+                    "class": "card-kpi kpi-danger"
+                },
+                {
+                    "name": "Hero banner",
+                    "class": "hero-urban"
+                },
+                {
+                    "name": "Item list laporan",
+                    "class": "list-item-urban"
+                },
+                {
+                    "name": "Item list lembut",
+                    "class": "list-item-soft"
+                },
+                {
+                    "name": "Catatan / riwayat",
+                    "class": "note-urban"
+                },
+                {
+                    "name": "Notifikasi",
+                    "class": "notif-urban"
+                },
+                {
+                    "name": "Notifikasi belum dibaca",
+                    "class": "notif-urban unread"
+                },
+                {
+                    "name": "Chip filter",
+                    "class": "chip-urban"
+                },
+                {
+                    "name": "Placeholder foto",
+                    "class": "foto-placeholder-urban"
+                },
+                {
+                    "name": "Dropzone unggah",
+                    "class": "dropzone-urban"
+                },
+                {
+                    "name": "Banner info kuning",
+                    "class": "banner-info-urban"
+                },
+                {
+                    "name": "Banner sukses hijau",
+                    "class": "banner-success-urban"
+                },
+                {
+                    "name": "Bintang penilaian",
+                    "class": "rating-star-urban"
+                },
+                {
+                    "name": "Timeline vertikal",
+                    "class": "timeline-urban"
+                },
+                {
+                    "name": "Timeline horizontal",
+                    "class": "timeline-urban timeline-urban-horizontal"
+                },
+                {
+                    "name": "Bingkai peta",
+                    "class": "map-wrapper-urban"
+                },
+                {
+                    "name": "Bingkai peta layar penuh",
+                    "class": "map-wrapper-urban map-full"
+                },
+                {
+                    "name": "Panel melayang kiri",
+                    "class": "panel-floating-urban panel-left"
+                },
+                {
+                    "name": "Panel melayang kanan",
+                    "class": "panel-floating-urban panel-right"
+                }
+            ]
+        },
+        {
+            "category": "Urban Report",
+            "name": "Badge status (Urban Report)",
+            "description": "Pill status laporan.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Diajukan",
+                    "class": "badge-status badge-diajukan"
+                },
+                {
+                    "name": "Diverifikasi",
+                    "class": "badge-status badge-diverifikasi"
+                },
+                {
+                    "name": "Diproses",
+                    "class": "badge-status badge-diproses"
+                },
+                {
+                    "name": "Selesai",
+                    "class": "badge-status badge-selesai"
+                },
+                {
+                    "name": "Ditolak",
+                    "class": "badge-status badge-ditolak"
+                }
+            ]
+        },
+        {
+            "category": "Urban Report",
+            "name": "Badge prioritas (Urban Report)",
+            "description": "Pill prioritas laporan.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Rendah",
+                    "class": "badge-prioritas-rendah"
+                },
+                {
+                    "name": "Sedang",
+                    "class": "badge-prioritas-sedang"
+                },
+                {
+                    "name": "Tinggi",
+                    "class": "badge-prioritas-tinggi"
+                },
+                {
+                    "name": "Darurat",
+                    "class": "badge-prioritas-darurat"
+                }
+            ]
+        },
+        {
+            "category": "Urban Report",
+            "name": "Status aktif / dipilih",
+            "description": "Menandai item list, chip, bintang atau langkah timeline sebagai aktif.",
+            "type": "Toggle",
+            "class": "active"
+        }
+    ],
+    "LayoutGrid": [
+        {
+            "category": "Urban Report",
+            "name": "Komponen Urban Report",
+            "description": "Terapkan gaya Urban Report pada seluruh layout grid.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Kartu (card-urban)",
+                    "class": "card-urban"
+                },
+                {
+                    "name": "Kartu KPI",
+                    "class": "card-kpi"
+                },
+                {
+                    "name": "Hero banner",
+                    "class": "hero-urban"
+                },
+                {
+                    "name": "Bingkai peta",
+                    "class": "map-wrapper-urban"
+                },
+                {
+                    "name": "Timeline vertikal",
+                    "class": "timeline-urban"
+                }
+            ]
+        }
+    ],
+    "DynamicText": [
+        {
+            "category": "Urban Report",
+            "name": "Badge status (Urban Report)",
+            "description": "Pill status laporan.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Diajukan",
+                    "class": "badge-status badge-diajukan"
+                },
+                {
+                    "name": "Diverifikasi",
+                    "class": "badge-status badge-diverifikasi"
+                },
+                {
+                    "name": "Diproses",
+                    "class": "badge-status badge-diproses"
+                },
+                {
+                    "name": "Selesai",
+                    "class": "badge-status badge-selesai"
+                },
+                {
+                    "name": "Ditolak",
+                    "class": "badge-status badge-ditolak"
+                }
+            ]
+        },
+        {
+            "category": "Urban Report",
+            "name": "Badge prioritas (Urban Report)",
+            "description": "Pill prioritas laporan.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Rendah",
+                    "class": "badge-prioritas-rendah"
+                },
+                {
+                    "name": "Sedang",
+                    "class": "badge-prioritas-sedang"
+                },
+                {
+                    "name": "Tinggi",
+                    "class": "badge-prioritas-tinggi"
+                },
+                {
+                    "name": "Darurat",
+                    "class": "badge-prioritas-darurat"
+                }
+            ]
+        },
+        {
+            "category": "Urban Report",
+            "name": "Gaya teks Urban Report",
+            "description": "Tipografi sesuai desain Figma.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Judul halaman",
+                    "class": "page-title-urban"
+                },
+                {
+                    "name": "Teks sekunder",
+                    "class": "text-sub-urban"
+                },
+                {
+                    "name": "KPI - label",
+                    "class": "kpi-label"
+                },
+                {
+                    "name": "KPI - angka",
+                    "class": "kpi-value"
+                },
+                {
+                    "name": "Judul item / notifikasi",
+                    "class": "notif-title"
+                },
+                {
+                    "name": "Isi notifikasi",
+                    "class": "notif-body"
+                },
+                {
+                    "name": "Waktu notifikasi",
+                    "class": "notif-time"
+                },
+                {
+                    "name": "Judul item list",
+                    "class": "item-title"
+                },
+                {
+                    "name": "Sub-teks item list",
+                    "class": "item-sub"
+                },
+                {
+                    "name": "Judul kolom tabel (tebal)",
+                    "class": "col-judul"
+                },
+                {
+                    "name": "Langkah timeline - label",
+                    "class": "step-label"
+                },
+                {
+                    "name": "Langkah timeline - waktu",
+                    "class": "step-time"
+                }
+            ]
+        }
+    ],
+    "Label": [
+        {
+            "category": "Urban Report",
+            "name": "Badge status (Urban Report)",
+            "description": "Pill status laporan.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Diajukan",
+                    "class": "badge-status badge-diajukan"
+                },
+                {
+                    "name": "Diverifikasi",
+                    "class": "badge-status badge-diverifikasi"
+                },
+                {
+                    "name": "Diproses",
+                    "class": "badge-status badge-diproses"
+                },
+                {
+                    "name": "Selesai",
+                    "class": "badge-status badge-selesai"
+                },
+                {
+                    "name": "Ditolak",
+                    "class": "badge-status badge-ditolak"
+                }
+            ]
+        },
+        {
+            "category": "Urban Report",
+            "name": "Badge prioritas (Urban Report)",
+            "description": "Pill prioritas laporan.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Rendah",
+                    "class": "badge-prioritas-rendah"
+                },
+                {
+                    "name": "Sedang",
+                    "class": "badge-prioritas-sedang"
+                },
+                {
+                    "name": "Tinggi",
+                    "class": "badge-prioritas-tinggi"
+                },
+                {
+                    "name": "Darurat",
+                    "class": "badge-prioritas-darurat"
+                }
+            ]
+        },
+        {
+            "category": "Urban Report",
+            "name": "Gaya teks Urban Report",
+            "description": "Tipografi sesuai desain Figma.",
+            "type": "Dropdown",
+            "options": [
+                {
+                    "name": "Judul halaman",
+                    "class": "page-title-urban"
+                },
+                {
+                    "name": "Teks sekunder",
+                    "class": "text-sub-urban"
+                },
+                {
+                    "name": "KPI - label",
+                    "class": "kpi-label"
+                },
+                {
+                    "name": "KPI - angka",
+                    "class": "kpi-value"
+                },
+                {
+                    "name": "Judul item / notifikasi",
+                    "class": "notif-title"
+                },
+                {
+                    "name": "Isi notifikasi",
+                    "class": "notif-body"
+                },
+                {
+                    "name": "Waktu notifikasi",
+                    "class": "notif-time"
+                },
+                {
+                    "name": "Judul item list",
+                    "class": "item-title"
+                },
+                {
+                    "name": "Sub-teks item list",
+                    "class": "item-sub"
+                },
+                {
+                    "name": "Judul kolom tabel (tebal)",
+                    "class": "col-judul"
+                },
+                {
+                    "name": "Langkah timeline - label",
+                    "class": "step-label"
+                },
+                {
+                    "name": "Langkah timeline - waktu",
+                    "class": "step-time"
+                }
+            ]
+        }
+    ],
+    "Button": [
+        {
+            "category": "Urban Report",
+            "name": "Tombol penuh lebar",
+            "description": "Tombol selebar penampung (Masuk, Terapkan, Lihat Detail).",
+            "type": "Toggle",
+            "class": "btn-block"
+        },
+        {
+            "category": "Urban Report",
+            "name": "Tombol outline merah",
+            "description": "Untuk 'Batalkan Laporan'.",
+            "type": "Toggle",
+            "class": "btn-outline-danger"
+        }
+    ]
+}

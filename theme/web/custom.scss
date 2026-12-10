@@ -1,0 +1,388 @@
+// =============================================================================
+// Override lebar area konten Atlas (anti-menyempit ~360px)
+// Penyebab utama: aturan grid 2 kolom "360px 1fr" di themesource/urbanreport
+// (.mx-layoutgrid:has(.mx-name-lstLaporanSaya) > .row:nth-child(2)) mengenai
+// baris yang memuat Tab Container, sehingga seluruh tab terjepit di kolom 360px.
+// =============================================================================
+
+.layout-atlas .region-content,
+.layout-atlas .region-content .mx-placeholder,
+.layout-atlas .region-content .mx-name-mainGrid,
+.mx-tabcontainer,
+.mx-tabcontainer-content,
+.mx-tabcontainer-pane {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+}
+
+.layout-atlas .region-content .mx-name-mainGrid,
+.mx-tabcontainer {
+    display: block !important;
+}
+
+// ---- Dashboard Admin: cegah overflow horizontal ------------------------------
+html,
+body,
+.layout-atlas,
+.region-topbar,
+.region-content {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.layout-atlas .region-content .mx-name-mainGrid,
+.mx-name-mainGrid {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    box-sizing: border-box !important;
+}
+
+// Scroll horizontal hanya di dalam pembungkus tabel
+.widget-datagrid,
+.mx-datagrid {
+    width: 100% !important;
+    overflow-x: auto !important;
+}
+
+// ---- LaporanSaya: lebar penuh (tanpa memengaruhi Dashboard Admin) -----------
+.layout-atlas .region-content .mx-name-mainGrid.laporan-saya-wide {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 32px !important;
+
+    .mx-tabcontainer,
+    .mx-tabcontainer-content,
+    .mx-tabcontainer-pane,
+    .mx-tabcontainer-pane .mx-layoutgrid,
+    .mx-tabcontainer-pane .mx-layoutgrid > .row {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+.mx-listview-empty {
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    text-decoration: none !important;
+    position: static !important;
+
+    &::before,
+    &::after {
+        display: none !important;
+        content: none !important;
+    }
+}
+
+// Daftar riwayat (timeline) kosong: hilangkan garis penghubung yang memotong teks
+.timeline-urban:has(.mx-listview-empty),
+.timeline-urban-horizontal:has(.mx-listview-empty) {
+    border: none !important;
+    background-image: none !important;
+
+    &::before,
+    &::after {
+        display: none !important;
+        content: none !important;
+    }
+}
+
+// ---- Halaman BuatLaporan ----------------------------------------------------
+.layout-atlas .region-content .mx-layoutgrid.mx-name-mainGrid.page-buat-laporan {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+
+    .buat-laporan-title-row {
+        margin-bottom: 16px;
+    }
+
+    .buat-laporan-row {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: flex-start !important;
+        gap: 24px;
+
+        & > [class*="col-"] {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            float: none !important;
+        }
+
+        & > .col-md-7,
+        & > .col-lg-7 {
+            flex: 7 1 0 !important;
+            width: auto !important;
+            max-width: none !important;
+            min-width: 0;
+        }
+
+        & > .col-md-5,
+        & > .col-lg-5 {
+            flex: 5 1 0 !important;
+            width: auto !important;
+            max-width: none !important;
+            min-width: 0;
+        }
+
+        @media (max-width: 991px) {
+            & > [class*="col-"] {
+                flex: 1 1 100% !important;
+            }
+        }
+    }
+
+    .card-urban {
+        padding: 24px !important;
+        box-sizing: border-box;
+    }
+
+    // Kotak unggah foto: konten di tengah
+    .dropzone-urban {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+
+        .mx-dataview,
+        .mx-dataview-content,
+        .mx-imageuploader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+    }
+
+    // Tombol Kirim Laporan & Batal
+    .mx-name-tombolForm {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+    }
+}
+
+// ---- File Manager (.mx-fileinput) di kotak unggah ---------------------------
+.mx-fileinput {
+    .mx-compound-control {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        max-width: 460px !important;
+        margin: 12px auto 0 auto !important;
+    }
+
+    .form-control {
+        flex: 1 !important;
+        width: auto !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+    }
+
+    .mx-wrapped-form,
+    .mx-fileinput-upload-button {
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+    }
+}
+
+// ---- Kartu form BuatLaporan & EditLaporan (konsisten) -----------------------
+.mx-name-cardForm {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 24px !important;
+
+    .form-group {
+        margin-top: 0 !important;
+        margin-bottom: 16px !important;
+    }
+
+    .mx-name-tombolForm {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        align-items: center !important;
+        justify-content: flex-start;
+        gap: 12px;
+        margin-top: 8px;
+
+        .btn {
+            margin: 0 !important;
+        }
+    }
+}
+
+// Samakan tata letak 2 kolom EditLaporan dengan BuatLaporan
+.mx-layoutgrid.mx-name-mainGrid:has(.mx-name-cardForm) {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+
+    & > .row:has(.mx-name-cardForm) {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: flex-start !important;
+        gap: 24px;
+
+        & > [class*="col-"] {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            float: none !important;
+        }
+
+        & > .col-md-7,
+        & > .col-lg-7 {
+            flex: 7 1 0 !important;
+            width: auto !important;
+            max-width: none !important;
+            min-width: 0;
+        }
+
+        & > .col-md-5,
+        & > .col-lg-5 {
+            flex: 5 1 0 !important;
+            width: auto !important;
+            max-width: none !important;
+            min-width: 0;
+        }
+
+        @media (max-width: 991px) {
+            & > [class*="col-"] {
+                flex: 1 1 100% !important;
+            }
+        }
+    }
+}
+
+// ---- Halaman LaporanSaya ----------------------------------------------------
+.layout-atlas .region-content .mx-layoutgrid.mx-name-mainGrid.page-laporan-saya-full {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+
+    // Baris luar (judul + tab) harus blok biasa, bukan grid 360px 1fr
+    & > .row,
+    & > .row:nth-child(2) {
+        display: block !important;
+        grid-template-columns: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        & > [class*="col-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+    }
+
+    // Bar 5 tab: pill dalam satu baris
+    .mx-tabcontainer > .mx-tabcontainer-tabs {
+        display: flex !important;
+        flex-flow: row nowrap !important;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin: 0 0 20px;
+        padding: 0;
+        border: 0 !important;
+        background: transparent !important;
+        overflow-x: auto;
+
+        & > li {
+            float: none !important;
+            display: block;
+            flex: 0 0 auto;
+            margin: 0 !important;
+
+            & > a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 !important;
+                padding: 8px 18px !important;
+                min-height: 36px;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 9999px !important;
+                background: #FFFFFF !important;
+                color: #334155 !important;
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 1.25;
+                white-space: nowrap;
+                box-shadow: none;
+
+                &:hover,
+                &:focus {
+                    background: #F1F5F9 !important;
+                    border-color: #94A3B8 !important;
+                    color: #0F172A !important;
+                }
+            }
+
+            &.active > a,
+            &.active > a:hover,
+            &.active > a:focus {
+                background: #1D4ED8 !important;
+                border-color: #1D4ED8 !important;
+                color: #FFFFFF !important;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .mx-tabcontainer-pane {
+        padding: 0 !important;
+    }
+
+    // Grid 2 kolom di dalam setiap tab: daftar (360px) + detail (sisa lebar)
+    .mx-tabcontainer-pane .mx-layoutgrid {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        & > .row {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+
+            @media (min-width: 992px) {
+                display: grid !important;
+                grid-template-columns: 360px minmax(0, 1fr) !important;
+                gap: 20px;
+                align-items: start;
+            }
+
+            & > [class*="col-"] {
+                width: 100% !important;
+                max-width: 100% !important;
+                flex: none !important;
+                padding: 0 !important;
+                float: none !important;
+            }
+        }
+    }
+}
